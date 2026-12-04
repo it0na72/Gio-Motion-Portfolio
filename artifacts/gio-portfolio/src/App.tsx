@@ -58,6 +58,7 @@ import {
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import ModelPage from "@/pages/model";
 import { projects, type Project } from "@/data/projects";
 import { languageOptions, LanguageProvider, useLanguage } from "@/lib/i18n";
 import { ThemeProvider, useTheme } from "@/lib/theme";
@@ -861,9 +862,6 @@ function ProjectCard({
   isPaused: boolean;
   onOpen: () => void;
 }) {
-  const { t } = useLanguage();
-  const category =
-    project.category === "MOTION DESIGN" ? t.filters.motion : t.filters.editing;
   return (
     <Reveal
       delay={index}
@@ -880,9 +878,6 @@ function ProjectCard({
           isPaused={isPaused}
           onOpen={onOpen}
         />
-        <div className="project-card-meta">
-          <p className="project-kicker">{category}</p>
-        </div>
       </div>
     </Reveal>
   );
@@ -1919,6 +1914,7 @@ function Router() {
       <ErrorBoundary>
         <Switch>
           <Route path="/" component={Home} />
+          <Route path="/model" component={ModelPage} />
           <Route path="/about" component={About} />
           <Route path="/contact" component={Contact} />
           <Route component={NotFound} />
