@@ -27,7 +27,7 @@ WORK.mkdir(exist_ok=True)
 LOOP_SECONDS = 7
 
 # hand-picked poster/loop timestamps for clips the scorer gets wrong
-OVERRIDES = {"project-02": 6.0, "project-09": 28.0}
+OVERRIDES = {"project-02": 14.0, "project-09": 28.0, "project-26": 32.0, "project-27": 1.0, "project-25": 10.0}
 
 
 def run(cmd):
