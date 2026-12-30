@@ -59,7 +59,17 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import ModelPage from "@/pages/model";
-import { projects, type Project } from "@/data/projects";
+import {
+  archiveProjects,
+  featuredProjects,
+  getSeries,
+  localized,
+  projects,
+  series,
+  seriesEpisodes,
+  type Project,
+  type Series,
+} from "@/data/projects";
 import { languageOptions, LanguageProvider, useLanguage } from "@/lib/i18n";
 import { ThemeProvider, useTheme } from "@/lib/theme";
 import "@/index.css";
@@ -290,18 +300,19 @@ function Header() {
   const { language, setLanguage, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const links = [
+    { href: "/work", label: t.nav.work, testId: "work" },
     { href: "/about", label: t.nav.about, testId: "about" },
     { href: "/contact", label: t.nav.contact, testId: "contact" },
   ];
   return (
     <header className="site-header" data-testid="site-header">
       <div className="header-inner">
-        {location !== "/" && (
-          <Link href="/" className="wordmark" data-testid="link-home">
+        <Link href="/" className="wordmark" data-testid="link-home">
+          {location !== "/" && (
             <ArrowLeft size={14} strokeWidth={1.8} aria-hidden="true" />
-            {t.nav.home}
-          </Link>
-        )}
+          )}
+          <span className="wordmark-name">Gio</span>
+        </Link>
         <div className="header-actions">
           <nav className="desktop-nav" aria-label={t.navigation.primary}>
             {links.map((link) => (
@@ -565,12 +576,14 @@ function MediaVisual({
   showVideo = false,
   priority = false,
   isPaused = false,
+  frameRatio,
   onOpen,
 }: {
   project: Project;
   showVideo?: boolean;
   priority?: boolean;
   isPaused?: boolean;
+  frameRatio?: string;
   onOpen: () => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -615,10 +628,8 @@ function MediaVisual({
     damping: 24,
     mass: 0.45,
   });
-  const { t } = useLanguage();
-  const projectTitle =
-    t.projectTitles[project.slug as keyof typeof t.projectTitles] ??
-    project.title;
+  const { t, language } = useLanguage();
+  const projectTitle = localized(project.title, language);
   const handleMediaMove = (event: MouseEvent<HTMLDivElement>) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
@@ -661,7 +672,7 @@ function MediaVisual({
   };
   useEffect(() => {
     const frame = mediaFrameRef.current;
-    if (!frame || !project.videoUrl) return;
+    if (!frame || !project.loopUrl) return;
     const loadObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) setShouldLoad(true);
@@ -673,10 +684,10 @@ function MediaVisual({
     );
     loadObserver.observe(frame);
     return () => loadObserver.disconnect();
-  }, [priority, project.videoUrl]);
+  }, [priority, project.loopUrl]);
   useEffect(() => {
     const frame = mediaFrameRef.current;
-    if (!frame || !project.videoUrl) return;
+    if (!frame || !project.loopUrl) return;
     const playObserver = new IntersectionObserver(
       ([entry]) => {
         const shouldPlayVideo =
@@ -699,7 +710,7 @@ function MediaVisual({
       playObserver.disconnect();
       if (videoRef.current) releaseVideoPlayback(videoRef.current);
     };
-  }, [project.videoUrl, prefersReducedMotion, isPaused]);
+  }, [project.loopUrl, prefersReducedMotion, isPaused]);
   useEffect(() => {
     if (isPaused && videoRef.current) {
       setShouldPlay(false);
@@ -735,9 +746,9 @@ function MediaVisual({
   return (
     <motion.div
       ref={mediaFrameRef}
-      className={`media-frame ${isVerticalAspectRatio(project.aspectRatio) ? "is-vertical" : ""}`}
+      className={`media-frame ${isVerticalAspectRatio(frameRatio ?? project.aspectRatio) ? "is-vertical" : ""}`}
       style={{
-        aspectRatio: project.aspectRatio,
+        aspectRatio: frameRatio ?? project.aspectRatio,
         rotateX: smoothTiltX,
         rotateY: smoothTiltY,
         transformPerspective: 900,
@@ -757,19 +768,19 @@ function MediaVisual({
       }
       onMouseLeave={isCoarsePointer ? undefined : resetMediaMotion}
     >
-      {project.videoUrl && shouldLoad ? (
+      {project.loopUrl && shouldLoad ? (
         <>
           <motion.video
             ref={videoRef}
             className="media-content media-video"
             style={{ x: smoothX, y: smoothY, scale: smoothScale }}
-            src={project.videoUrl}
+            src={project.loopUrl}
             poster={project.thumbnail || undefined}
             muted={isMuted}
             autoPlay={shouldPlay && !prefersReducedMotion}
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             onLoadedData={() => setIsVideoReady(true)}
             aria-label={`${projectTitle} ${t.project.videoPreview}`}
           />
@@ -784,7 +795,7 @@ function MediaVisual({
             />
           )}
         </>
-      ) : project.videoUrl && project.thumbnail ? (
+      ) : project.loopUrl && project.thumbnail ? (
         <motion.img
           className="media-content video-poster"
           src={project.thumbnail}
@@ -815,7 +826,7 @@ function MediaVisual({
           <span className="sr-only">{t.project.openDetails}</span>
         </button>
       </DialogTrigger>
-      {showVideo && project.videoUrl && shouldLoad && (
+      {showVideo && project.loopUrl && shouldLoad && (
         <>
           {!isMuted && (
             <input
@@ -844,9 +855,6 @@ function MediaVisual({
           </button>
         </>
       )}
-      {project.placeholder && (
-        <span className="placeholder-badge">{t.media.placeholderBadge}</span>
-      )}
     </motion.div>
   );
 }
@@ -856,29 +864,79 @@ function ProjectCard({
   index = 0,
   isPaused,
   onOpen,
+  size = "small",
 }: {
   project: Project;
   index?: number;
   isPaused: boolean;
   onOpen: () => void;
+  size?: "lead" | "small";
 }) {
+  const { t, language } = useLanguage();
+  const categoryLabel =
+    project.category === "MOTION DESIGN" ? t.filters.motion : t.filters.editing;
   return (
     <Reveal
       delay={index}
-      className={`project-card-wrap ${isVerticalAspectRatio(project.aspectRatio) ? "card-vertical" : ""}`}
+      className={`project-card-wrap ${size === "lead" ? "is-lead" : ""}`}
     >
-      <div
-        className="project-card group"
-        data-testid={`card-project-${project.slug}`}
-      >
+      <div className="project-card" data-testid={`card-project-${project.slug}`}>
         <MediaVisual
           project={project}
           showVideo
           priority={index < 2}
           isPaused={isPaused}
           onOpen={onOpen}
+          frameRatio={size === "lead" ? "16 / 9" : "4 / 3"}
         />
+        <div className="card-caption">
+          <div className="card-caption-text">
+            <h3 className="card-title">{localized(project.title, language)}</h3>
+            <p className="card-meta">
+              {project.client ? `${project.client} · ` : ""}
+              {categoryLabel} · {project.duration}
+            </p>
+          </div>
+          <span className="card-index">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
       </div>
+    </Reveal>
+  );
+}
+
+function SeriesBand({ item }: { item: Series }) {
+  const { t, language } = useLanguage();
+  const episodes = seriesEpisodes(item.slug);
+  const categoryLabel =
+    item.category === "MOTION DESIGN" ? t.filters.motion : t.filters.editing;
+  return (
+    <Reveal className="series-band">
+      <div className="series-band-copy">
+        <Eyebrow>{t.home.seriesLabel}</Eyebrow>
+        <h3 className="series-band-title">{localized(item.title, language)}</h3>
+        <p className="series-band-text">{t.home.seriesIntro}</p>
+        <p className="card-meta">
+          {episodes.length} {t.home.episodesSuffix} · {categoryLabel}
+        </p>
+        <Link href="/work" className="text-link">
+          {t.home.episodesLink} <ArrowUpRight size={13} strokeWidth={1.3} />
+        </Link>
+      </div>
+      <ul className="series-strip">
+        {episodes.slice(0, 5).map((episode, index) => (
+          <li className="series-strip-item" key={episode.slug}>
+            <img
+              src={episode.thumbnail}
+              alt={localized(episode.title, language)}
+              loading="lazy"
+              decoding="async"
+            />
+            <span>{String(index + 1).padStart(2, "0")}</span>
+          </li>
+        ))}
+      </ul>
     </Reveal>
   );
 }
@@ -922,38 +980,14 @@ function FilterBar({
   );
 }
 
-// interleaves landscape/portrait videos so the masonry mixes orientations across the whole width
-function buildMosaicOrder(items: Project[]) {
-  const wide = items.filter(
-    (project) => !isVerticalAspectRatio(project.aspectRatio),
-  );
-  const tall = items.filter((project) =>
-    isVerticalAspectRatio(project.aspectRatio),
-  );
-  const ordered: Project[] = [];
-  let wideIndex = 0;
-  let tallIndex = 0;
-  while (wideIndex < wide.length || tallIndex < tall.length) {
-    if (wideIndex < wide.length) ordered.push(wide[wideIndex++]);
-    for (let i = 0; i < 2 && tallIndex < tall.length; i++) {
-      ordered.push(tall[tallIndex++]);
-    }
-  }
-  return ordered;
-}
-
 function ProjectDetailDialog({ project }: { project: Project }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [videoError, setVideoError] = useState(false);
-  const title =
-    t.projectTitles[project.slug as keyof typeof t.projectTitles] ??
-    project.title;
-  const description =
-    t.projectDescriptions[
-      project.slug as keyof typeof t.projectDescriptions
-    ] ?? project.description;
+  const title = localized(project.title, language);
+  const description = localized(project.description, language);
   const category =
     project.category === "MOTION DESIGN" ? t.filters.motion : t.filters.editing;
+  const seriesItem = getSeries(project.series);
 
   return (
     <DialogContent
@@ -976,7 +1010,7 @@ function ProjectDetailDialog({ project }: { project: Project }) {
             controls
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             onError={() => setVideoError(true)}
             aria-label={`${title} ${t.project.videoPreview}`}
           />
@@ -988,23 +1022,23 @@ function ProjectDetailDialog({ project }: { project: Project }) {
         </div>
         <aside className="project-detail-info">
           <p className="project-detail-category">{category}</p>
-          <DialogTitle className="project-detail-title">
-            {title}
-          </DialogTitle>
+          <DialogTitle className="project-detail-title">{title}</DialogTitle>
+          <p className="project-detail-meta">
+            {project.duration} · {project.aspectRatio.replace("/", ":")}
+            {project.client ? ` · ${project.client}` : ""}
+          </p>
           <p className="project-detail-description">{description}</p>
           <dl className="project-detail-metadata">
-            <div>
-              <dt>{t.project.role}</dt>
-              <dd>
-                {project.category === "MOTION DESIGN"
-                  ? t.projectRoles.motion
-                  : t.projectRoles.editing}
-              </dd>
-            </div>
-            {project.client && (
+            {seriesItem && (
               <div>
-                <dt>{t.project.client}</dt>
-                <dd>{project.client}</dd>
+                <dt>{t.archive.seriesHeading}</dt>
+                <dd>{localized(seriesItem.title, language)}</dd>
+              </div>
+            )}
+            {project.software.length > 0 && (
+              <div>
+                <dt>{t.project.software}</dt>
+                <dd>{project.software.join(", ")}</dd>
               </div>
             )}
           </dl>
@@ -1014,28 +1048,100 @@ function ProjectDetailDialog({ project }: { project: Project }) {
   );
 }
 
-function WorkGrid({ filter, limit }: { filter: Filter; limit?: number }) {
+function ArchiveGrid({
+  items,
+  isPaused,
+  onOpen,
+}: {
+  items: Project[];
+  isPaused: boolean;
+  onOpen: (project: Project) => void;
+}) {
+  return (
+    <div className="archive-grid">
+      {items.map((project, index) => (
+        <ProjectCard
+          key={project.slug}
+          project={project}
+          index={index}
+          isPaused={isPaused}
+          onOpen={() => onOpen(project)}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Services() {
+  const { t } = useLanguage();
+  return (
+    <section className="services-section" data-testid="section-services">
+      <div className="page-width">
+        <div className="section-heading">
+          <div>
+            <Eyebrow>{t.services.eyebrow}</Eyebrow>
+            <h2 className="section-title services-title">
+              {t.services.title}
+            </h2>
+          </div>
+        </div>
+        <div className="service-grid">
+          {t.services.items.map((item, index) => (
+            <div className="service-card" key={item.title}>
+              <span className="service-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <ul>
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  const { t } = useLanguage();
+  return (
+    <section className="process-section" data-testid="section-process">
+      <div className="page-width">
+        <div className="section-heading">
+          <div>
+            <Eyebrow>{t.process.eyebrow}</Eyebrow>
+            <h2 className="section-title services-title">{t.process.title}</h2>
+          </div>
+        </div>
+        <div className="process-steps">
+          {t.process.steps.map((step, index) => (
+            <div className="process-step" key={step.title}>
+              <span className="process-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+              <span className="process-when">{step.when}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Home() {
+  const { t, language } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const visibleProjects =
-    filter === "ALL"
-      ? projects
-      : projects.filter((project) => project.category === filter);
-  const displayedProjects = limit
-    ? visibleProjects.slice(0, limit)
-    : visibleProjects;
-  // motion design first, then video editing; each group is mixed on its own
-  const orderedProjects = [
-    ...displayedProjects.filter((p) => p.slug === "project-25"),
-    ...buildMosaicOrder(
-      displayedProjects.filter(
-        (p) => p.category === "MOTION DESIGN" && p.slug !== "project-25",
-      ),
-    ),
-    ...buildMosaicOrder(
-      displayedProjects.filter((p) => p.category !== "MOTION DESIGN"),
-    ),
-  ];
+  const lead = featuredProjects.slice(0, 2);
+  const rest = featuredProjects.slice(2);
+  const featuredSeries = series.filter((item) => item.slug === "angolano");
+
   return (
     <Dialog
       open={dialogOpen}
@@ -1044,47 +1150,79 @@ function WorkGrid({ filter, limit }: { filter: Filter; limit?: number }) {
         if (!open) setSelectedProject(null);
       }}
     >
-      <div className="work-grid">
-        {orderedProjects.map((project, index) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            index={index}
-            isPaused={dialogOpen}
-            onOpen={() => setSelectedProject(project)}
-          />
-        ))}
-      </div>
-      {selectedProject && <ProjectDetailDialog project={selectedProject} />}
-    </Dialog>
-  );
-}
-
-function Home() {
-  const [filter, setFilter] = useState<Filter>("ALL");
-  const { t } = useLanguage();
-  return (
-    <>
       <section className="hero-section" data-testid="section-home-hero">
-        <div className="page-width">
-          <Reveal>
-            <Eyebrow>{t.hero.eyebrow}</Eyebrow>
-          </Reveal>
-          <div className="hero-copy">
-            <div className="clip-reveal">
-              <h1 className="hero-title">Gio</h1>
+        <div className="page-width hero-layout">
+          <div className="hero-main">
+            <Reveal>
+              <Eyebrow>{t.hero.eyebrow}</Eyebrow>
+            </Reveal>
+            <div className="hero-copy">
+              <div className="clip-reveal">
+                <h1 className="hero-title">
+                  {t.hero.headlineFirst}
+                  <br />
+                  <i>{t.hero.headlineSecond}</i>
+                </h1>
+              </div>
             </div>
+            <Reveal delay={2} className="hero-intro">
+              <p className="hero-lede">{t.hero.description}</p>
+              <div className="hero-actions">
+                <MagneticLink
+                  href="/contact"
+                  className="text-link light is-solid"
+                  testId="hero-cta-primary"
+                >
+                  {t.hero.ctaPrimary} <ArrowUpRight size={14} strokeWidth={1.3} />
+                </MagneticLink>
+                <Link
+                  href="/work"
+                  className="text-link"
+                  data-testid="hero-cta-work"
+                >
+                  {t.hero.ctaSecondary}
+                </Link>
+              </div>
+            </Reveal>
           </div>
-          <Reveal delay={2} className="hero-intro">
-            <p>{t.hero.description}</p>
-            <span className="hero-location">
-              {t.hero.based}
-              <br />
-              {t.hero.availability}
-            </span>
+          <Reveal delay={1} className="hero-aside">
+            <div className="hero-reel">
+              <video
+                src={`${import.meta.env.BASE_URL}media/hero-reel.mp4`}
+                poster={`${import.meta.env.BASE_URL}media/hero-reel.jpg`}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+                tabIndex={-1}
+              />
+              <span className="hero-reel-label">{t.hero.reelLabel}</span>
+            </div>
+            <div className="hero-meta">
+              {t.hero.meta.map((item) => (
+                <div className="hero-meta-item" key={item.label}>
+                  <span>{item.label}</span>
+                  <strong>{item.value}</strong>
+                </div>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>
+
+      <section className="clients-section" data-testid="section-clients">
+        <div className="page-width clients-strip">
+          <p className="eyebrow">{t.clients.label}</p>
+          <ul className="client-list">
+            {t.clients.names.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section
         className="selected-work-section"
         data-testid="section-selected-work"
@@ -1092,23 +1230,108 @@ function Home() {
         <div className="page-width">
           <div className="section-heading">
             <div>
+              <Eyebrow>{t.home.selectedWork}</Eyebrow>
               <h2 className="section-title">
                 {t.home.sectionFirst}
                 {t.home.sectionSecond && (
                   <>
-                    <br />
+                    {" "}
                     <i>{t.home.sectionSecond}</i>
                   </>
                 )}
               </h2>
             </div>
-            <FilterBar filter={filter} setFilter={setFilter} />
+            <Link href="/work" className="text-link" data-testid="link-archive">
+              {t.home.archiveLink} <ArrowUpRight size={13} strokeWidth={1.3} />
+            </Link>
           </div>
-          <WorkGrid filter={filter} />
+          <div className="featured-grid">
+            {lead.map((project, index) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                index={index}
+                size="lead"
+                isPaused={dialogOpen}
+                onOpen={() => setSelectedProject(project)}
+              />
+            ))}
+          </div>
+          {rest.length > 0 && (
+            <div className="featured-row">
+              {rest.map((project, index) => (
+                <ProjectCard
+                  key={project.slug}
+                  project={project}
+                  index={index + 2}
+                  isPaused={dialogOpen}
+                  onOpen={() => setSelectedProject(project)}
+                />
+              ))}
+            </div>
+          )}
+          {featuredSeries.map((item) => (
+            <SeriesBand key={item.slug} item={item} />
+          ))}
         </div>
       </section>
+
+      <Services />
+      <Process />
       <ContactBand />
-    </>
+      {selectedProject && <ProjectDetailDialog project={selectedProject} />}
+    </Dialog>
+  );
+}
+
+function Work() {
+  const { t } = useLanguage();
+  const [filter, setFilter] = useState<Filter>("ALL");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const items =
+    filter === "ALL"
+      ? archiveProjects
+      : archiveProjects.filter((project) => project.category === filter);
+
+  return (
+    <Dialog
+      open={dialogOpen}
+      onOpenChange={(open) => {
+        setDialogOpen(open);
+        if (!open) setSelectedProject(null);
+      }}
+    >
+      <section className="page-section archive-page" data-testid="page-work">
+        <div className="page-width">
+          <Reveal>
+            <Eyebrow>{t.archive.eyebrow}</Eyebrow>
+            <h1 className="page-title archive-title">{t.archive.title}</h1>
+            <p className="archive-intro">{t.archive.intro}</p>
+          </Reveal>
+          <div className="archive-bar">
+            <FilterBar filter={filter} setFilter={setFilter} />
+            <span className="archive-count">
+              {items.length}{" "}
+              {items.length === 1 ? t.archive.countOne : t.archive.countMany}
+            </span>
+          </div>
+          {items.length > 0 ? (
+            <ArchiveGrid
+              items={items}
+              isPaused={dialogOpen}
+              onOpen={(project) => setSelectedProject(project)}
+            />
+          ) : (
+            <p className="archive-empty">{t.archive.empty}</p>
+          )}
+          <Link href="/" className="text-link archive-back">
+            {t.archive.back}
+          </Link>
+        </div>
+      </section>
+      {selectedProject && <ProjectDetailDialog project={selectedProject} />}
+    </Dialog>
   );
 }
 
@@ -1129,7 +1352,7 @@ function About() {
           <div className="about-index">
             <img
               className="about-photo"
-              src={`${import.meta.env.BASE_URL}media/gioHomepagePic.png`}
+              src={`${import.meta.env.BASE_URL}media/gio-home.webp`}
               alt={t.about.photoAlt}
               loading="lazy"
               decoding="async"
@@ -1209,19 +1432,8 @@ function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
-  const [openSelect, setOpenSelect] = useState<ContactField | null>(null);
-  const [calendarOpen, setCalendarOpen] = useState(false);
-  const [deadlineDateValue, setDeadlineDateValue] = useState("");
-  const calendarAnchorRef = useRef<HTMLDivElement>(null);
-  const { language, t } = useLanguage();
-  const selectedDeadlineDate = parseTargetDate(deadlineDateValue);
-  const firstSelectableDate = getTomorrowDate();
-  const calendarLocale = language === "pt" ? pt : language === "jp" ? ja : enUS;
-  const calendarMonth =
-    selectedDeadlineDate &&
-    isFutureTargetDate(formatTargetDate(selectedDeadlineDate))
-      ? selectedDeadlineDate
-      : firstSelectableDate;
+  const { t } = useLanguage();
+
   const clearFieldError = (field: ContactField) => {
     setFieldErrors((current) => {
       if (!current[field]) return current;
@@ -1231,14 +1443,6 @@ function Contact() {
     });
     setError(false);
   };
-  useEffect(() => {
-    const configuredApiUrl = import.meta.env.VITE_API_URL;
-    if (import.meta.env.DEV && !configuredApiUrl) return;
-    const apiBaseUrl = configuredApiUrl || "/api";
-    void fetch(`${apiBaseUrl}/healthz`, { cache: "no-store" }).catch(
-      () => undefined,
-    );
-  }, []);
 
   return (
     <section className="page-section contact-page" data-testid="page-contact">
@@ -1314,12 +1518,8 @@ function Contact() {
                     return typeof value === "string" ? value.trim() : "";
                   };
                   const nextErrors: ContactFieldErrors = {};
-                  const requiredFields: ContactField[] = [
-                    "name",
-                    "email",
-                  ];
 
-                  for (const field of requiredFields) {
+                  for (const field of ["name", "email", "message"] as const) {
                     if (!readValue(field)) {
                       nextErrors[field] = t.contact.validation.required;
                     }
@@ -1335,43 +1535,17 @@ function Contact() {
                     nextErrors.name = t.contact.validation.invalidName;
                   }
 
-                  const deadlineDate = readValue("deadlineDate");
-                  const normalizedDeadlineDate = normalizeTargetDate(deadlineDate);
-                  if (normalizedDeadlineDate === null) {
-                    nextErrors.deadlineDate = t.contact.validation.invalidDate;
-                  } else if (
-                    normalizedDeadlineDate &&
-                    !isFutureTargetDate(normalizedDeadlineDate)
-                  ) {
-                    nextErrors.deadlineDate = t.contact.validation.futureDate;
-                  }
-
-                  const reference = readValue("reference");
-                  if (reference) {
-                    try {
-                      const referenceUrl = new URL(reference);
-                      if (
-                        !["http:", "https:"].includes(referenceUrl.protocol)
-                      ) {
-                        nextErrors.reference = t.contact.validation.invalidUrl;
-                      }
-                    } catch {
-                      nextErrors.reference = t.contact.validation.invalidUrl;
-                    }
-                  }
-
                   setFieldErrors(nextErrors);
                   const firstError = Object.keys(nextErrors)[0] as
-                    ContactField | undefined;
+                    | ContactField
+                    | undefined;
                   if (firstError) {
                     const fieldLabel = form.querySelector<HTMLElement>(
                       `[data-contact-field="${firstError}"]`,
                     );
-                    const focusTarget =
-                      fieldLabel?.querySelector<HTMLElement>(
-                        "[data-contact-select]",
-                      ) ??
-                      fieldLabel?.querySelector<HTMLElement>("input, textarea");
+                    const focusTarget = fieldLabel?.querySelector<HTMLElement>(
+                      "input, textarea",
+                    );
                     focusTarget?.focus({ preventScroll: true });
                     fieldLabel?.scrollIntoView({
                       behavior: "smooth",
@@ -1386,10 +1560,7 @@ function Contact() {
                     const response = await fetch(`${apiBaseUrl}/contact`, {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({
-                        ...Object.fromEntries(formData),
-                        deadlineDate: normalizedDeadlineDate,
-                      }),
+                      body: JSON.stringify(Object.fromEntries(formData)),
                     });
                     if (response.ok) {
                       setSent(true);
@@ -1412,493 +1583,90 @@ function Contact() {
                   autoComplete="off"
                   aria-hidden="true"
                 />
-                <label data-contact-field="name">
-                  <span>{t.contact.name}</span>
-                  <input
-                    required
-                    name="name"
-                    maxLength={120}
-                    placeholder={t.contact.namePlaceholder}
-                    aria-invalid={Boolean(fieldErrors.name)}
-                    aria-describedby={
-                      fieldErrors.name ? "contact-error-name" : undefined
-                    }
-                    onChange={() => clearFieldError("name")}
-                    data-testid="input-contact-name"
-                  />
-                  <ContactFieldError field="name" message={fieldErrors.name} />
-                </label>
-                <label data-contact-field="email">
-                  <span>{t.contact.email}</span>
-                  <input
-                    required
-                    type="email"
-                    name="email"
-                    maxLength={240}
-                    placeholder={t.contact.emailPlaceholder}
-                    aria-invalid={Boolean(fieldErrors.email)}
-                    aria-describedby={
-                      fieldErrors.email ? "contact-error-email" : undefined
-                    }
-                    onChange={() => clearFieldError("email")}
-                    data-testid="input-contact-email"
-                  />
-                  <ContactFieldError
-                    field="email"
-                    message={fieldErrors.email}
-                  />
-                </label>
+                <div className="contact-form-grid">
+                  <label data-contact-field="name">
+                    <span>{t.contact.name}</span>
+                    <input
+                      required
+                      name="name"
+                      maxLength={120}
+                      placeholder={t.contact.namePlaceholder}
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={
+                        fieldErrors.name ? "contact-error-name" : undefined
+                      }
+                      onChange={() => clearFieldError("name")}
+                    />
+                    <ContactFieldError
+                      field="name"
+                      message={fieldErrors.name}
+                    />
+                  </label>
+                  <label data-contact-field="email">
+                    <span>{t.contact.email}</span>
+                    <input
+                      required
+                      type="email"
+                      name="email"
+                      maxLength={160}
+                      placeholder={t.contact.emailPlaceholder}
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={
+                        fieldErrors.email ? "contact-error-email" : undefined
+                      }
+                      onChange={() => clearFieldError("email")}
+                    />
+                    <ContactFieldError
+                      field="email"
+                      message={fieldErrors.email}
+                    />
+                  </label>
+                </div>
                 <label data-contact-field="project">
                   <span>{t.contact.project}</span>
                   <input
                     name="project"
                     maxLength={160}
                     placeholder={t.contact.projectPlaceholder}
-                    aria-invalid={Boolean(fieldErrors.project)}
-                    aria-describedby={
-                      fieldErrors.project ? "contact-error-project" : undefined
-                    }
                     onChange={() => clearFieldError("project")}
-                    data-testid="input-contact-project"
                   />
                   <ContactFieldError
                     field="project"
                     message={fieldErrors.project}
                   />
                 </label>
-                <div className="contact-form-grid contact-form-grid--question-separators">
-                  <label data-contact-field="clientType">
-                    <span>{t.contact.clientType}</span>
-                    <Select
-                      open={openSelect === "clientType"}
-                      onOpenChange={(open) =>
-                        setOpenSelect(open ? "clientType" : null)
-                      }
-                      name="clientType"
-                      defaultValue=""
-                      onValueChange={() => clearFieldError("clientType")}
-                    >
-                      <SelectTrigger
-                        className="contact-select-trigger"
-                        aria-invalid={Boolean(fieldErrors.clientType)}
-                        aria-describedby={
-                          fieldErrors.clientType
-                            ? "contact-error-clientType"
-                            : undefined
-                        }
-                        data-contact-select
-                      >
-                        <SelectValue placeholder={t.contact.chooseOption} />
-                      </SelectTrigger>
-                      <SelectContent
-                        className="contact-select-content"
-                        onPointerDownOutside={() => setOpenSelect(null)}
-                      >
-                        <SelectItem
-                          className="contact-select-item"
-                          value="saas"
-                        >
-                          {t.contact.clientTypes.saas}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="creator"
-                        >
-                          {t.contact.clientTypes.creator}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="brand"
-                        >
-                          {t.contact.clientTypes.brand}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="other"
-                        >
-                          {t.contact.clientTypes.other}
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <ContactFieldError
-                      field="clientType"
-                      message={fieldErrors.clientType}
-                    />
-                  </label>
-                  <label data-contact-field="service">
-                    <span>{t.contact.service}</span>
-                    <Select
-                      open={openSelect === "service"}
-                      onOpenChange={(open) =>
-                        setOpenSelect(open ? "service" : null)
-                      }
-                      name="service"
-                      defaultValue=""
-                      onValueChange={() => clearFieldError("service")}
-                    >
-                      <SelectTrigger
-                        className="contact-select-trigger"
-                        aria-invalid={Boolean(fieldErrors.service)}
-                        aria-describedby={
-                          fieldErrors.service
-                            ? "contact-error-service"
-                            : undefined
-                        }
-                        data-contact-select
-                      >
-                        <SelectValue placeholder={t.contact.chooseOption} />
-                      </SelectTrigger>
-                      <SelectContent
-                        className="contact-select-content"
-                        onPointerDownOutside={() => setOpenSelect(null)}
-                      >
-                        <SelectItem
-                          className="contact-select-item"
-                          value="video-editing"
-                        >
-                          {t.contact.services.videoEditing}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="motion-design"
-                        >
-                          {t.contact.services.motionDesign}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="product-video"
-                        >
-                          {t.contact.services.productVideo}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="social-content"
-                        >
-                          {t.contact.services.socialContent}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="ongoing"
-                        >
-                          {t.contact.services.ongoing}
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <ContactFieldError
-                      field="service"
-                      message={fieldErrors.service}
-                    />
-                  </label>
-                </div>
-                <div className="contact-form-grid contact-form-grid--question-separators">
-                  <label data-contact-field="budget">
-                    <span>{t.contact.budget}</span>
-                    <Select
-                      open={openSelect === "budget"}
-                      onOpenChange={(open) =>
-                        setOpenSelect(open ? "budget" : null)
-                      }
-                      name="budget"
-                      defaultValue=""
-                      onValueChange={() => clearFieldError("budget")}
-                    >
-                      <SelectTrigger
-                        className="contact-select-trigger"
-                        aria-invalid={Boolean(fieldErrors.budget)}
-                        aria-describedby={
-                          fieldErrors.budget
-                            ? "contact-error-budget"
-                            : undefined
-                        }
-                        data-contact-select
-                      >
-                        <SelectValue placeholder={t.contact.chooseOption} />
-                      </SelectTrigger>
-                      <SelectContent
-                        className="contact-select-content"
-                        onPointerDownOutside={() => setOpenSelect(null)}
-                      >
-                        <SelectItem
-                          className="contact-select-item"
-                          value="under-500"
-                        >
-                          {t.contact.budgets.under500}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="500-1000"
-                        >
-                          {t.contact.budgets.from500To1000}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="1000-2500"
-                        >
-                          {t.contact.budgets.from1000To2500}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="2500-5000"
-                        >
-                          {t.contact.budgets.from2500To5000}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="5000-plus"
-                        >
-                          {t.contact.budgets.over5000}
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <ContactFieldError
-                      field="budget"
-                      message={fieldErrors.budget}
-                    />
-                  </label>
-                  <label data-contact-field="deadline">
-                    <span>{t.contact.deadline}</span>
-                    <Select
-                      open={openSelect === "deadline"}
-                      onOpenChange={(open) =>
-                        setOpenSelect(open ? "deadline" : null)
-                      }
-                      name="deadline"
-                      defaultValue=""
-                      onValueChange={() => clearFieldError("deadline")}
-                    >
-                      <SelectTrigger
-                        className="contact-select-trigger"
-                        aria-invalid={Boolean(fieldErrors.deadline)}
-                        aria-describedby={
-                          fieldErrors.deadline
-                            ? "contact-error-deadline"
-                            : undefined
-                        }
-                        data-contact-select
-                      >
-                        <SelectValue placeholder={t.contact.chooseOption} />
-                      </SelectTrigger>
-                      <SelectContent
-                        className="contact-select-content"
-                        onPointerDownOutside={() => setOpenSelect(null)}
-                      >
-                        <SelectItem
-                          className="contact-select-item"
-                          value="under-2-weeks"
-                        >
-                          {t.contact.deadlines.under2Weeks}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="2-4-weeks"
-                        >
-                          {t.contact.deadlines.from2To4Weeks}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="1-2-months"
-                        >
-                          {t.contact.deadlines.from1To2Months}
-                        </SelectItem>
-                        <SelectItem
-                          className="contact-select-item"
-                          value="flexible"
-                        >
-                          {t.contact.deadlines.flexible}
-                        </SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <ContactFieldError
-                      field="deadline"
-                      message={fieldErrors.deadline}
-                    />
-                  </label>
-                </div>
-                <label data-contact-field="deadlineDate">
-                  <span>{t.contact.deadlineDate}</span>
-                  <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
-                    <div
-                      ref={calendarAnchorRef}
-                      className="contact-date-control"
-                    >
-                      <PopoverAnchor asChild>
-                        <input
-                          type="text"
-                          name="deadlineDate"
-                          inputMode="numeric"
-                          maxLength={10}
-                          placeholder="DD/MM/YYYY"
-                          value={deadlineDateValue}
-                          aria-haspopup="dialog"
-                          aria-expanded={calendarOpen}
-                          aria-invalid={Boolean(fieldErrors.deadlineDate)}
-                          aria-describedby={
-                            fieldErrors.deadlineDate
-                              ? "contact-error-deadlineDate"
-                              : undefined
-                          }
-                          onFocus={() => setCalendarOpen(true)}
-                          onClick={() => setCalendarOpen(true)}
-                          onKeyDown={(event) => {
-                            const input = event.currentTarget;
-                            const cursorPosition = input.selectionStart ?? 0;
-                            if (
-                              event.key !== "Backspace" ||
-                              cursorPosition !== input.selectionEnd ||
-                              input.value[cursorPosition - 1] !== "/"
-                            ) {
-                              return;
-                            }
-
-                            event.preventDefault();
-                            const digitsBeforeCursor = input.value
-                              .slice(0, cursorPosition)
-                              .replace(/\D/g, "").length;
-                            const digits = input.value
-                              .replace(/\D/g, "")
-                              .split("");
-                            digits.splice(digitsBeforeCursor - 1, 1);
-                            const formattedValue = formatTargetDateInput(
-                              digits.join(""),
-                            );
-                            input.value = formattedValue;
-                            setDeadlineDateValue(formattedValue);
-                            const nextDigitCount = digitsBeforeCursor - 1;
-                            const nextCursorPosition =
-                              nextDigitCount +
-                              Number(nextDigitCount >= 2) +
-                              Number(nextDigitCount >= 4);
-                            input.setSelectionRange(
-                              nextCursorPosition,
-                              nextCursorPosition,
-                            );
-                            clearFieldError("deadlineDate");
-                          }}
-                          onChange={(event) => {
-                            const input = event.currentTarget;
-                            const digitsBeforeCursor = input.value
-                              .slice(
-                                0,
-                                input.selectionStart ?? input.value.length,
-                              )
-                              .replace(/\D/g, "").length;
-                            const formattedValue = formatTargetDateInput(
-                              input.value,
-                            );
-                            input.value = formattedValue;
-                            setDeadlineDateValue(formattedValue);
-                            const cursorPosition =
-                              digitsBeforeCursor +
-                              Number(digitsBeforeCursor >= 2) +
-                              Number(digitsBeforeCursor >= 4);
-                            input.setSelectionRange(
-                              cursorPosition,
-                              cursorPosition,
-                            );
-                            clearFieldError("deadlineDate");
-                          }}
-                        />
-                      </PopoverAnchor>
-                      <button
-                        type="button"
-                        className="contact-date-button"
-                        aria-label={t.contact.deadlineDate}
-                        onClick={() => setCalendarOpen(true)}
-                      >
-                        <CalendarDays size={17} strokeWidth={1.5} />
-                      </button>
-                    </div>
-                    <PopoverContent
-                      className="contact-date-popover"
-                      align="start"
-                      sideOffset={8}
-                      onOpenAutoFocus={(event) => event.preventDefault()}
-                      onInteractOutside={(event) => {
-                        if (
-                          event.target instanceof Node &&
-                          calendarAnchorRef.current?.contains(event.target)
-                        ) {
-                          event.preventDefault();
-                        }
-                      }}
-                    >
-                      <Calendar
-                        mode="single"
-                        locale={calendarLocale}
-                        selected={selectedDeadlineDate}
-                        defaultMonth={calendarMonth}
-                        startMonth={firstSelectableDate}
-                        disabled={{ before: firstSelectableDate }}
-                        className="contact-date-calendar"
-                        onSelect={(date) => {
-                          if (!date) return;
-                          const formattedDate = formatTargetDate(date);
-                          setDeadlineDateValue(formattedDate);
-                          clearFieldError("deadlineDate");
-                          setCalendarOpen(false);
-                        }}
-                      />
-                    </PopoverContent>
-                  </Popover>
-                  <ContactFieldError
-                    field="deadlineDate"
-                    message={fieldErrors.deadlineDate}
-                  />
-                </label>
-                <label data-contact-field="reference">
-                  <span>{t.contact.reference}</span>
-                  <input
-                    type="url"
-                    name="reference"
-                    maxLength={1000}
-                    placeholder={t.contact.referencePlaceholder}
-                    aria-invalid={Boolean(fieldErrors.reference)}
-                    aria-describedby={
-                      fieldErrors.reference
-                        ? "contact-error-reference"
-                        : undefined
-                    }
-                    onChange={() => clearFieldError("reference")}
-                    data-testid="input-contact-reference"
-                  />
-                  <ContactFieldError
-                    field="reference"
-                    message={fieldErrors.reference}
-                  />
-                </label>
                 <label data-contact-field="message">
                   <span>{t.contact.message}</span>
                   <textarea
+                    required
                     name="message"
-                    rows={4}
-                    maxLength={5000}
+                    rows={5}
+                    maxLength={2000}
                     placeholder={t.contact.messagePlaceholder}
                     aria-invalid={Boolean(fieldErrors.message)}
                     aria-describedby={
                       fieldErrors.message ? "contact-error-message" : undefined
                     }
                     onChange={() => clearFieldError("message")}
-                    data-testid="input-contact-message"
                   />
                   <ContactFieldError
                     field="message"
                     message={fieldErrors.message}
                   />
                 </label>
-                <button
-                  type="submit"
-                  className="form-submit"
-                  disabled={submitting}
-                  data-testid="button-send-message"
-                >
-                  {submitting ? t.contact.sending : t.contact.sendMessage}{" "}
-                  <ArrowUpRight size={15} strokeWidth={1.3} />
-                </button>
                 {error && (
-                  <p className="form-error" role="alert">
+                  <p className="contact-error" role="alert">
                     {t.contact.error}
                   </p>
                 )}
+                <button
+                  type="submit"
+                  className="text-link light is-solid contact-submit"
+                  disabled={submitting}
+                  data-testid="button-contact-submit"
+                >
+                  {submitting ? t.contact.sending : t.contact.sendMessage}
+                </button>
               </form>
             )}
           </div>
@@ -1908,12 +1676,14 @@ function Contact() {
   );
 }
 
+
 function Router() {
   return (
     <Layout>
       <ErrorBoundary>
         <Switch>
           <Route path="/" component={Home} />
+          <Route path="/work" component={Work} />
           <Route path="/model" component={ModelPage} />
           <Route path="/about" component={About} />
           <Route path="/contact" component={Contact} />

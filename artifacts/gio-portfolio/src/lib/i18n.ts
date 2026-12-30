@@ -22,6 +22,9 @@ export const languageOptions: {
 
 const translations = {
   en: {
+    seo: {
+      title: "Gio — Motion design & video editing | PT · EN · JP",
+    },
     nav: { work: "Work", about: "About", contact: "Contact", home: "Home" },
     navigation: {
       primary: "Primary navigation",
@@ -35,24 +38,105 @@ const translations = {
       darkMode: "Switch to dark mode",
     },
     hero: {
-      eyebrow: "Independent editor / motion designer",
+      eyebrow: "Motion design & video editing — Japan / remote",
       editor: "Video editor",
       motion: "Motion designer",
+      headlineFirst: "Launch films that make a product",
+      headlineSecond: "look inevitable.",
       description:
-        "Editing videos, building motion systems, and making things move.",
+        "I help SaaS teams and creators turn a product into a 60-second film — script, motion, sound — delivered in two weeks, in English, Portuguese or Japanese.",
       based: "Based in Japan",
       availability: "Available worldwide",
+      ctaPrimary: "Request a project",
+      ctaSecondary: "View work",
+      reelLabel: "Reel 2026",
+      meta: [
+        { label: "Based in", value: "Japan" },
+        { label: "Languages", value: "PT · EN · JP" },
+        { label: "Avg. turnaround", value: "10 working days" },
+      ],
+    },
+    clients: {
+      label: "Selected work for",
+      names: ["Spotify Portugal", "luso日本語", "Angolano Explica"],
     },
     home: {
       selectedWork: "Selected work",
-      sectionFirst: "A moving",
-      sectionSecond: "picture.",
+      sectionFirst: "Recent",
+      sectionSecond: "projects.",
+      archiveLink: "Full archive",
+      seriesLabel: "Series",
+      episodesSuffix: "episodes",
+      episodesLink: "Watch the series",
+      seriesIntro:
+        "A weekly vertical series that keeps the same look across every episode.",
     },
     filters: { all: "ALL", motion: "MOTION DESIGN", editing: "VIDEO EDITING" },
-    work: {
-      archiveEyebrow: "Archive / selected work",
-      title: "Previous work",
-      countSuffix: "projects / currently being filled",
+    services: {
+      eyebrow: "What I do",
+      title: "Three ways to work together",
+      items: [
+        {
+          title: "Launch & product films",
+          body: "One film that explains what the product does and why it matters. Script, storyboard, motion, sound.",
+          points: [
+            "60–90 seconds",
+            "2 revision rounds",
+            "Source files included",
+          ],
+        },
+        {
+          title: "Motion systems",
+          body: "Reusable title packages and templates, so your team ships consistent video without me in the room.",
+          points: [
+            "After Effects templates",
+            "Type and transition kit",
+            "Handover call",
+          ],
+        },
+        {
+          title: "Series & social editing",
+          body: "Vertical series that stay on brand across dozens of episodes, without re-deciding the look every week.",
+          points: [
+            "9:16, 1:1, 16:9",
+            "Subtitles PT · EN · JP",
+            "Monthly retainers",
+          ],
+        },
+      ],
+    },
+    process: {
+      eyebrow: "How it works",
+      title: "From brief to master in ten days",
+      steps: [
+        {
+          title: "Send the brief",
+          body: "A short form: what the product does, who it is for, the deadline. No call needed to start.",
+          when: "Same day reply",
+        },
+        {
+          title: "First cut",
+          body: "Storyboard, then a full first cut with sound. You review in the browser, with timecodes.",
+          when: "Day 5–7",
+        },
+        {
+          title: "Delivery",
+          body: "Two revision rounds, then masters in every ratio you need, plus source files.",
+          when: "Day 10",
+        },
+      ],
+    },
+    archive: {
+      eyebrow: "Archive",
+      title: "Every project",
+      intro:
+        "Each project opens with the full film, the client and the production notes.",
+      empty: "Nothing in this category yet.",
+      countOne: "project",
+      countMany: "projects",
+      back: "Back to selected work",
+      seriesHeading: "Series",
+      seriesCount: "episodes",
     },
     about: {
       eyebrow: "About / the person behind the timeline",
@@ -74,7 +158,7 @@ const translations = {
       title: "Let’s talk.",
       lead: "Make your next idea move.",
       intro:
-        "I turn complex ideas from brands and creators into cinematic visual stories. Share what you’re building, who it’s for, and what you need. It takes about 2 minutes; I’ll reply within 3 working days.",
+        "I turn complex ideas from brands and creators into cinematic visual stories. Four fields: who you are, what you’re building, and what you need. I reply within 3 working days.",
       messageNoted: "Message received.",
       thanks: "I’ll get back to you shortly.",
       confirmationDetails: "You can also contact me directly via email below.",
@@ -211,8 +295,11 @@ const translations = {
     },
   },
   pt: {
+    seo: {
+      title: "Gio — Motion design e edição de vídeo | PT · EN · JP",
+    },
     nav: {
-      work: "Vídeos",
+      work: "Trabalho",
       about: "Sobre",
       contact: "Contacto",
       home: "Início",
@@ -229,27 +316,109 @@ const translations = {
       darkMode: "Mudar para modo escuro",
     },
     hero: {
-      eyebrow: "Editor independente / motion designer",
+      eyebrow: "Motion design e edição de vídeo — Japão / remoto",
       editor: "Editor de vídeo",
       motion: "Motion designer",
-      description: "A editar vídeos, e a transformar ideias em movimento.",
+      headlineFirst: "Filmes de lançamento que fazem um produto",
+      headlineSecond: "parecer inevitável.",
+      description:
+        "Ajudo equipas de SaaS e criadores a transformar um produto num filme de 60 segundos — guião, motion e som — entregue em duas semanas, em português, inglês ou japonês.",
       based: "Baseado no Japão",
       availability: "Disponível mundialmente",
+      ctaPrimary: "Pedir um projeto",
+      ctaSecondary: "Ver trabalho",
+      reelLabel: "Reel 2026",
+      meta: [
+        { label: "Baseado em", value: "Japão" },
+        { label: "Idiomas", value: "PT · EN · JP" },
+        { label: "Prazo médio", value: "10 dias úteis" },
+      ],
+    },
+    clients: {
+      label: "Trabalho para",
+      names: ["Spotify Portugal", "luso日本語", "Angolano Explica"],
     },
     home: {
-      selectedWork: "Vídeos",
-      sectionFirst: "Uma imagem",
-      sectionSecond: "em movimento.",
+      selectedWork: "Vídeos selecionados",
+      sectionFirst: "Projetos",
+      sectionSecond: "recentes.",
+      archiveLink: "Arquivo completo",
+      seriesLabel: "Série",
+      episodesSuffix: "episódios",
+      episodesLink: "Ver a série",
+      seriesIntro:
+        "Uma série vertical semanal que mantém o mesmo look em todos os episódios.",
     },
     filters: {
       all: "TODOS",
       motion: "MOTION DESIGN",
       editing: "EDIÇÃO DE VÍDEO",
     },
-    work: {
-      archiveEyebrow: "Arquivo / vídeos selecionados",
-      title: "Vídeos",
-      countSuffix: "projetos / em preenchimento",
+    services: {
+      eyebrow: "O que faço",
+      title: "Três formas de trabalharmos juntos",
+      items: [
+        {
+          title: "Filmes de lançamento e produto",
+          body: "Um filme que explica o que o produto faz e porque importa. Guião, storyboard, motion e som.",
+          points: [
+            "60 a 90 segundos",
+            "2 rondas de revisão",
+            "Ficheiros-fonte incluídos",
+          ],
+        },
+        {
+          title: "Sistemas de motion",
+          body: "Pacotes de títulos e templates reutilizáveis, para a tua equipa produzir vídeo consistente sem mim na sala.",
+          points: [
+            "Templates de After Effects",
+            "Kit de tipografia e transições",
+            "Sessão de entrega",
+          ],
+        },
+        {
+          title: "Séries e edição para redes",
+          body: "Séries verticais que se mantêm na marca durante dezenas de episódios, sem decidir o look todas as semanas.",
+          points: [
+            "9:16, 1:1, 16:9",
+            "Legendas PT · EN · JP",
+            "Avenças mensais",
+          ],
+        },
+      ],
+    },
+    process: {
+      eyebrow: "Como funciona",
+      title: "Do briefing ao master em dez dias",
+      steps: [
+        {
+          title: "Envias o briefing",
+          body: "Um formulário curto: o que o produto faz, para quem é, o prazo. Sem chamada para começar.",
+          when: "Resposta no mesmo dia",
+        },
+        {
+          title: "Primeiro corte",
+          body: "Storyboard e depois um corte completo com som. Revês no browser, com marcação de tempo.",
+          when: "Dia 5 a 7",
+        },
+        {
+          title: "Entrega",
+          body: "Duas rondas de revisão e depois masters em todos os formatos, mais os ficheiros-fonte.",
+          when: "Dia 10",
+        },
+      ],
+    },
+    archive: {
+      eyebrow: "Arquivo",
+      title: "Todos os projetos",
+      intro:
+        "Cada projeto abre com o filme completo, o cliente e as notas de produção.",
+      empty: "Ainda não há nada nesta categoria.",
+      countOne: "projeto",
+      countMany: "projetos",
+      back: "Voltar ao trabalho selecionado",
+      seriesHeading: "Séries",
+      seriesCount: "episódios",
     },
     about: {
       eyebrow: "Sobre / a pessoa por detrás da timeline",
@@ -271,7 +440,7 @@ const translations = {
       title: "Vamos falar.",
       lead: "Vamos dar vida à tua próxima ideia.",
       intro:
-        "Transformo ideias complexas de marcas e criadores em histórias visuais cinematográficas. Conta-me o que estás a construir, para quem e de que precisas. Leva cerca de 2 minutos; respondo em até 3 dias úteis.",
+        "Transformo ideias complexas de marcas e criadores em histórias visuais cinematográficas. Quatro campos: quem és, o que estás a construir e o que precisas. Respondo em até 3 dias úteis.",
       messageNoted: "Mensagem recebida.",
       thanks: "Entrarei em contacto o mais rápido possível.",
       confirmationDetails:
@@ -410,6 +579,9 @@ const translations = {
     },
   },
   jp: {
+    seo: {
+      title: "Gio — モーションデザイン・映像編集 | PT · EN · JP",
+    },
     nav: {
       work: "制作実績",
       about: "プロフィール",
@@ -428,28 +600,101 @@ const translations = {
       darkMode: "ダークモードに切り替える",
     },
     hero: {
-      eyebrow: "独立系ビデオエディター / モーションデザイナー",
+      eyebrow: "モーションデザイン・映像編集 — 日本 / リモート",
       editor: "ビデオエディター",
       motion: "モーションデザイナー",
+      headlineFirst: "プロダクトを",
+      headlineSecond: "「当然の選択」に見せる。",
       description:
-        "映像を編集して、モーションをデザインして、アイデアに動きを与える。",
+        "SaaSチームやクリエイターのプロダクトを、60秒の映像にします。構成・モーション・サウンドまで一貫して、2週間で納品。日本語・ポルトガル語・英語に対応しています。",
       based: "日本を拠点に",
       availability: "世界中からの依頼に対応",
+      ctaPrimary: "制作を相談する",
+      ctaSecondary: "作品を見る",
+      reelLabel: "リール 2026",
+      meta: [
+        { label: "拠点", value: "日本" },
+        { label: "対応言語", value: "PT · EN · JP" },
+        { label: "平均納期", value: "10営業日" },
+      ],
+    },
+    clients: {
+      label: "制作実績",
+      names: ["Spotify Portugal", "luso日本語", "Angolano Explica"],
     },
     home: {
       selectedWork: "主な制作実績",
-      sectionFirst: "映像編集",
-      sectionSecond: "",
+      sectionFirst: "最近の",
+      sectionSecond: "プロジェクト。",
+      archiveLink: "すべての実績",
+      seriesLabel: "シリーズ",
+      episodesSuffix: "本",
+      episodesLink: "シリーズを見る",
+      seriesIntro:
+        "毎週更新の縦型シリーズ。全エピソードで同じルックを保っています。",
     },
     filters: {
       all: "すべて",
       motion: "モーションデザイン",
       editing: "映像編集",
     },
-    work: {
-      archiveEyebrow: "アーカイブ / 主な制作実績",
-      title: "制作実績",
-      countSuffix: "件 / 準備中",
+    services: {
+      eyebrow: "できること",
+      title: "3つの進め方",
+      items: [
+        {
+          title: "ローンチ・プロダクト映像",
+          body: "プロダクトの価値と選ばれる理由を、1本の映像で伝えます。構成、絵コンテ、モーション、サウンドまで。",
+          points: ["60〜90秒", "修正2回", "素材ファイル付き"],
+        },
+        {
+          title: "モーションシステム",
+          body: "タイトルパッケージとテンプレートを納品し、チームだけで一貫した映像を作れる状態にします。",
+          points: [
+            "After Effectsテンプレート",
+            "タイポグラフィとトランジション",
+            "引き継ぎMTG",
+          ],
+        },
+        {
+          title: "シリーズ制作・SNS編集",
+          body: "数十本のエピソードでも世界観がぶれない縦型シリーズを制作します。",
+          points: ["9:16 / 1:1 / 16:9", "字幕 PT・EN・JP", "月額契約"],
+        },
+      ],
+    },
+    process: {
+      eyebrow: "進め方",
+      title: "ブリーフからマスターまで10日",
+      steps: [
+        {
+          title: "ブリーフを送る",
+          body: "プロダクトの内容、ターゲット、納期をフォームで共有。打ち合わせなしで始められます。",
+          when: "当日中に返信",
+        },
+        {
+          title: "初稿",
+          body: "絵コンテのあと、サウンド込みの初稿を提出します。ブラウザ上でタイムコード付きで確認できます。",
+          when: "5〜7日目",
+        },
+        {
+          title: "納品",
+          body: "修正2回のあと、必要な比率すべてのマスターと素材ファイルを納品します。",
+          when: "10日目",
+        },
+      ],
+    },
+    archive: {
+      eyebrow: "アーカイブ",
+      title: "すべてのプロジェクト",
+      intro:
+        "各プロジェクトから本編、クライアント、制作メモを開けます。",
+      empty: "このカテゴリーにはまだ作品がありません。",
+      countOne: "件",
+      countMany: "件",
+      back: "主な制作実績に戻る",
+      seriesHeading: "シリーズ",
+      seriesCount: "本",
     },
     about: {
       eyebrow: "プロフィール",
@@ -471,7 +716,7 @@ const translations = {
       title: "お気軽にご相談ください。",
       lead: "アイデアに、動きを。",
       intro:
-        "ブランドやクリエイターのアイデアを、映像編集とモーションデザインで形にします。ご依頼内容や目的、ご希望の納期などをお聞かせください。フォームの入力は約2分、通常3営業日以内にご返信いたします。",
+        "ブランドやクリエイターのアイデアを、映像編集とモーションデザインで形にします。入力は4項目だけ。通常3営業日以内にご返信いたします。",
       messageNoted: "メッセージを受け取りました。",
       thanks: "近日中にご返信いたします。",
       confirmationDetails:
@@ -654,6 +899,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    document.title = translations[language].seo.title;
     document.documentElement.lang =
       languageOptions.find((option) => option.code === language)?.htmlLang ??
       "en";
