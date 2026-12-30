@@ -6,6 +6,10 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
+// Render terminates TLS in front of the service, so trust the first proxy hop
+// to read the real client IP (used only for the country lookup).
+app.set("trust proxy", 1);
+
 app.use(
   pinoHttp({
     logger,
