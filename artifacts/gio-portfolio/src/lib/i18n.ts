@@ -158,7 +158,7 @@ const translations = {
       title: "Let’s talk.",
       lead: "Make your next idea move.",
       intro:
-        "I turn complex ideas from brands and creators into cinematic visual stories. Four fields: who you are, what you’re building, and what you need. I reply within 3 working days.",
+        "I turn complex ideas from brands and creators into cinematic visual stories. Name, email, project and brief: who you are, what you’re building, and what you need. I reply within 3 working days.",
       messageNoted: "Message received.",
       thanks: "I’ll get back to you shortly.",
       confirmationDetails: "You can also contact me directly via email below.",
@@ -440,7 +440,7 @@ const translations = {
       title: "Vamos falar.",
       lead: "Vamos dar vida à tua próxima ideia.",
       intro:
-        "Transformo ideias complexas de marcas e criadores em histórias visuais cinematográficas. Quatro campos: quem és, o que estás a construir e o que precisas. Respondo em até 3 dias úteis.",
+        "Transformo ideias complexas de marcas e criadores em histórias visuais cinematográficas. Nome, email, projeto e brief: quem és, o que estás a construir e o que precisas. Respondo em até 3 dias úteis.",
       messageNoted: "Mensagem recebida.",
       thanks: "Entrarei em contacto o mais rápido possível.",
       confirmationDetails:
