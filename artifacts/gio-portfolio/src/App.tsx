@@ -1,4 +1,6 @@
 import {
+  lazy,
+  Suspense,
   useEffect,
   useRef,
   useState,
@@ -59,6 +61,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import ModelPage from "@/pages/model";
+
 import {
   archiveProjects,
   featuredProjects,
@@ -72,6 +75,9 @@ import {
 } from "@/data/projects";
 import { languageOptions, LanguageProvider, useLanguage } from "@/lib/i18n";
 import { ThemeProvider, useTheme } from "@/lib/theme";
+import { trackPageView } from "@/lib/track";
+
+const AnalyticsPage = lazy(() => import("@/pages/analytics"));
 import "@/index.css";
 
 const queryClient = new QueryClient();
@@ -435,6 +441,7 @@ function Layout({ children }: { children: ReactNode }) {
   const [isTransitioning, setIsTransitioning] = useState(false);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    trackPageView(location);
   }, [location]);
   useEffect(() => {
     const handleNavigation = (event: globalThis.MouseEvent) => {
@@ -887,7 +894,7 @@ function ProjectCard({
           priority={index < 2}
           isPaused={isPaused}
           onOpen={onOpen}
-          frameRatio={size === "lead" ? "16 / 9" : "4 / 3"}
+          frameRatio={size === "lead" ? "1 / 1" : "4 / 3"}
         />
         <div className="card-caption">
           <div className="card-caption-text">
@@ -1685,6 +1692,11 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/work" component={Work} />
           <Route path="/model" component={ModelPage} />
+          <Route path="/analytics">
+            <Suspense fallback={null}>
+              <AnalyticsPage />
+            </Suspense>
+          </Route>
           <Route path="/about" component={About} />
           <Route path="/contact" component={Contact} />
           <Route component={NotFound} />

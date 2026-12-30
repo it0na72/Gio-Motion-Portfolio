@@ -23,7 +23,7 @@ export const languageOptions: {
 const translations = {
   en: {
     seo: {
-      title: "Gio — Motion design & video editing | PT · EN · JP",
+      title: "Gio · Motion design & video editing | PT · EN · JP",
     },
     nav: { work: "Work", about: "About", contact: "Contact", home: "Home" },
     navigation: {
@@ -38,13 +38,13 @@ const translations = {
       darkMode: "Switch to dark mode",
     },
     hero: {
-      eyebrow: "Motion design & video editing — Japan / remote",
+      eyebrow: "Motion design & video editing · Japan / remote",
       editor: "Video editor",
       motion: "Motion designer",
       headlineFirst: "Launch films that make a product",
       headlineSecond: "look inevitable.",
       description:
-        "I help SaaS teams and creators turn a product into a 60-second film — script, motion, sound — delivered in two weeks, in English, Portuguese or Japanese.",
+        "I help SaaS teams and creators turn a product into a 60-second film: script, motion and sound, delivered in two weeks, in English, Portuguese or Japanese.",
       based: "Based in Japan",
       availability: "Available worldwide",
       ctaPrimary: "Request a project",
@@ -266,7 +266,7 @@ const translations = {
       previous: "Previous",
       next: "Next",
       backToWork: "Back to work",
-      placeholderStatus: "Placeholder project — replace with Gio’s work",
+      placeholderStatus: "Placeholder project, replace with Gio’s work",
       notFoundEyebrow: "404 / not found",
       notFoundTitle: "No such cut.",
       notFoundBack: "Back to the work",
@@ -296,7 +296,7 @@ const translations = {
   },
   pt: {
     seo: {
-      title: "Gio — Motion design e edição de vídeo | PT · EN · JP",
+      title: "Gio · Motion design e edição de vídeo | PT · EN · JP",
     },
     nav: {
       work: "Trabalho",
@@ -316,13 +316,13 @@ const translations = {
       darkMode: "Mudar para modo escuro",
     },
     hero: {
-      eyebrow: "Motion design e edição de vídeo — Japão / remoto",
+      eyebrow: "Motion design e edição de vídeo · Japão / remoto",
       editor: "Editor de vídeo",
       motion: "Motion designer",
       headlineFirst: "Filmes de lançamento que fazem um produto",
       headlineSecond: "parecer inevitável.",
       description:
-        "Ajudo equipas de SaaS e criadores a transformar um produto num filme de 60 segundos — guião, motion e som — entregue em duas semanas, em português, inglês ou japonês.",
+        "Ajudo equipas de SaaS e criadores a transformar um produto num filme de 60 segundos: guião, motion e som, entregue em duas semanas, em português, inglês ou japonês.",
       based: "Baseado no Japão",
       availability: "Disponível mundialmente",
       ctaPrimary: "Pedir um projeto",
@@ -550,7 +550,7 @@ const translations = {
       previous: "Anterior",
       next: "Seguinte",
       backToWork: "Voltar ao trabalho",
-      placeholderStatus: "Projeto de exemplo — substituir pelo trabalho do Gio",
+      placeholderStatus: "Projeto de exemplo, substituir pelo trabalho do Gio",
       notFoundEyebrow: "404 / não encontrado",
       notFoundTitle: "Este corte não existe.",
       notFoundBack: "Voltar ao trabalho",
@@ -580,7 +580,7 @@ const translations = {
   },
   jp: {
     seo: {
-      title: "Gio — モーションデザイン・映像編集 | PT · EN · JP",
+      title: "Gio · モーションデザイン・映像編集 | PT · EN · JP",
     },
     nav: {
       work: "制作実績",
@@ -600,7 +600,7 @@ const translations = {
       darkMode: "ダークモードに切り替える",
     },
     hero: {
-      eyebrow: "モーションデザイン・映像編集 — 日本 / リモート",
+      eyebrow: "モーションデザイン・映像編集、日本 / リモート",
       editor: "ビデオエディター",
       motion: "モーションデザイナー",
       headlineFirst: "プロダクトを",
@@ -828,7 +828,7 @@ const translations = {
       next: "次へ",
       backToWork: "制作実績に戻る",
       placeholderStatus:
-        "プレースホルダープロジェクト — Gioの作品に置き換えてください",
+        "プレースホルダープロジェクト。Gioの作品に置き換えてください",
       notFoundEyebrow: "404 / 見つかりません",
       notFoundTitle: "このカットはありません。",
       notFoundBack: "制作実績に戻る",

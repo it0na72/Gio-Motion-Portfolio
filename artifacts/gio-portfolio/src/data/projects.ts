@@ -23,6 +23,8 @@ export type Project = {
   software: string[];
   status: ProjectStatus;
   series?: string;
+  /** Lower comes first on the homepage. Only used for featured projects. */
+  rank?: number;
 };
 
 export type Series = {
@@ -99,7 +101,7 @@ export const projects: Project[] = [
       en: "Listening Party",
       pt: "Listening Party",
       jp: "リスニングパーティー",
-    },
+  },
     client: "Spotify Portugal",
     category: "MOTION DESIGN",
     description: {
@@ -113,6 +115,7 @@ export const projects: Project[] = [
     aspectRatio: "16/9",
     duration: "0:20",
     software: ["After Effects", "Premiere Pro"],
+    rank: 1,
     status: "featured",
   },
   {
@@ -121,7 +124,7 @@ export const projects: Project[] = [
       en: "Course launch film",
       pt: "Filme de lançamento do curso",
       jp: "コースローンチフィルム",
-    },
+  },
     client: "luso日本語",
     category: "MOTION DESIGN",
     description: {
@@ -135,6 +138,7 @@ export const projects: Project[] = [
     aspectRatio: "4/3",
     duration: "0:29",
     software: ["After Effects", "Premiere Pro"],
+    rank: 3,
     status: "featured",
     series: "luso",
   },
@@ -209,7 +213,7 @@ export const projects: Project[] = [
       en: "Passar horas na frente",
       pt: "Passar horas na frente",
       jp: "画面の前で過ごす時間",
-    },
+  },
     category: "MOTION DESIGN",
     description: {
       en: "Big rough Portuguese phrases on grainy paper-style cards, then a quick outdoor shot. Loud words, fast cuts, and a texture that looks printed rather than rendered.",
@@ -222,6 +226,7 @@ export const projects: Project[] = [
     aspectRatio: "4/3",
     duration: "0:13",
     software: ["After Effects", "Premiere Pro"],
+    rank: 5,
     status: "featured",
   },
   {
@@ -248,9 +253,9 @@ export const projects: Project[] = [
   {
     slug: "project-08",
     title: {
-      en: "Conversas — episode 1",
-      pt: "Conversas — episódio 1",
-      jp: "対談 — 第1回",
+      en: "Conversas: episode 1",
+      pt: "Conversas: episódio 1",
+      jp: "対談：第1回",
     },
     category: "VIDEO EDITING",
     description: {
@@ -270,9 +275,9 @@ export const projects: Project[] = [
   {
     slug: "project-09",
     title: {
-      en: "Angolano Explica — isshoukenmei",
-      pt: "Angolano Explica — isshoukenmei",
-      jp: "Angolano Explica — 一生懸命",
+      en: "Angolano Explica: isshoukenmei",
+      pt: "Angolano Explica: isshoukenmei",
+      jp: "Angolano Explica: 一生懸命",
     },
     category: "MOTION DESIGN",
     description: {
@@ -292,9 +297,9 @@ export const projects: Project[] = [
   {
     slug: "project-10",
     title: {
-      en: "Angolano Explica — a proverb",
-      pt: "Angolano Explica — tem um provérbio",
-      jp: "Angolano Explica — ことわざ",
+      en: "Angolano Explica: a proverb",
+      pt: "Angolano Explica: tem um provérbio",
+      jp: "Angolano Explica: ことわざ",
     },
     category: "MOTION DESIGN",
     description: {
@@ -314,9 +319,9 @@ export const projects: Project[] = [
   {
     slug: "project-11",
     title: {
-      en: "Angolano Explica — 4am",
-      pt: "Angolano Explica — eu às 4 da manhã",
-      jp: "Angolano Explica — 朝4時の私",
+      en: "Angolano Explica: 4am",
+      pt: "Angolano Explica: eu às 4 da manhã",
+      jp: "Angolano Explica: 朝4時の私",
     },
     category: "MOTION DESIGN",
     description: {
@@ -336,9 +341,9 @@ export const projects: Project[] = [
   {
     slug: "project-12",
     title: {
-      en: "Angolano Explica — kidney stones",
-      pt: "Angolano Explica — pedras nos rins",
-      jp: "Angolano Explica — 尿路結石",
+      en: "Angolano Explica: kidney stones",
+      pt: "Angolano Explica: pedras nos rins",
+      jp: "Angolano Explica: 尿路結石",
     },
     category: "MOTION DESIGN",
     description: {
@@ -358,9 +363,9 @@ export const projects: Project[] = [
   {
     slug: "project-13",
     title: {
-      en: "Angolano Explica — second phrase",
-      pt: "Angolano Explica — segunda frase",
-      jp: "Angolano Explica — 2つ目のフレーズ",
+      en: "Angolano Explica: second phrase",
+      pt: "Angolano Explica: segunda frase",
+      jp: "Angolano Explica: 2つ目のフレーズ",
     },
     category: "MOTION DESIGN",
     description: {
@@ -549,9 +554,9 @@ export const projects: Project[] = [
   {
     slug: "project-22",
     title: {
-      en: "Japanese with Manga — lesson 1",
-      pt: "Japonês com Manga — aula 1",
-      jp: "マンガで日本語 — 第1回",
+      en: "Japanese with Manga: lesson 1",
+      pt: "Japonês com Manga: aula 1",
+      jp: "マンガで日本語：第1回",
     },
     category: "VIDEO EDITING",
     description: {
@@ -571,9 +576,9 @@ export const projects: Project[] = [
   {
     slug: "project-23",
     title: {
-      en: "Japanese with Manga — lesson 2",
-      pt: "Japonês com Manga — aula 2",
-      jp: "マンガで日本語 — 第2回",
+      en: "Japanese with Manga: lesson 2",
+      pt: "Japonês com Manga: aula 2",
+      jp: "マンガで日本語：第2回",
     },
     category: "VIDEO EDITING",
     description: {
@@ -593,9 +598,9 @@ export const projects: Project[] = [
   {
     slug: "project-24",
     title: {
-      en: "Conversas — episode 2",
-      pt: "Conversas — episódio 2",
-      jp: "対談 — 第2回",
+      en: "Conversas: episode 2",
+      pt: "Conversas: episódio 2",
+      jp: "対談：第2回",
     },
     category: "VIDEO EDITING",
     description: {
@@ -618,7 +623,7 @@ export const projects: Project[] = [
       en: "Japanese with Games",
       pt: "Japonês com Jogos",
       jp: "ゲームで日本語",
-    },
+  },
     client: "luso日本語",
     category: "MOTION DESIGN",
     description: {
@@ -632,12 +637,62 @@ export const projects: Project[] = [
     aspectRatio: "1/1",
     duration: "0:14",
     software: ["After Effects", "Premiere Pro"],
+    rank: 4,
     status: "featured",
+    series: "luso",
+  },
+  {
+    slug: "project-26",
+    title: {
+      en: "Japanese with Manga: Bleach",
+      pt: "Japonês com Manga: Bleach",
+      jp: "マンガで日本語：BLEACH",
+    },
+    client: "luso日本語",
+    category: "MOTION DESIGN",
+    description: {
+      en: "One page of Bleach, one line of dialogue, and the grammar behind it. The panel stays on screen while the presenter reads 明日、死んだ。 out loud and pulls the verb apart in Portuguese. The full lesson is one link away at the end.",
+      pt: "Uma página de Bleach, uma fala, e a gramática por trás dela. O painel fica no ecrã enquanto o apresentador lê 明日、死んだ。 em voz alta e desmonta o verbo em português. A aula completa está a um link de distância no fim.",
+      jp: "BLEACHの1ページ、ひとつのセリフ、そしてその文法。コマを映したまま「明日、死んだ。」を読み上げ、動詞の形をポルトガル語で分解します。最後に完全版の授業へのリンクがあります。",
+    },
+    videoUrl: media("project-26.mp4"),
+    loopUrl: media("loops/project-26.mp4"),
+    thumbnail: media("posters/project-26.jpg"),
+    aspectRatio: "1/1",
+    duration: "1:34",
+    software: ["After Effects", "Premiere Pro"],
+    rank: 2,
+    status: "featured",
+    series: "luso",
+  },
+  {
+    slug: "project-27",
+    title: {
+      en: "Japonês Expresso: hook test",
+      pt: "Japonês Expresso: teste de hook",
+      jp: "日本語エクスプレス：フックテスト",
+    },
+    client: "luso日本語",
+    category: "MOTION DESIGN",
+    description: {
+      en: "Twenty four seconds to stop a scroll. Meme cuts, a manga panel, then hard cuts into the product screens: the three alphabets, manga lessons, the check-in phrase, the community. Built as a hook test, not as a film.",
+      pt: "Vinte e quatro segundos para parar o scroll. Cortes de meme, um painel de manga e cortes secos para os ecrãs do produto: os três alfabetos, aulas com manga, a frase do check-in, a comunidade. Feito como teste de hook, não como filme.",
+      jp: "スクロールを止めるための24秒。ミームのカット、マンガのコマ、そして製品画面へのハードカット。3つの文字、マンガの授業、チェックインの一言、コミュニティ。映像作品ではなく、フックのテストとして作りました。",
+    },
+    videoUrl: media("project-27.mp4"),
+    loopUrl: media("loops/project-27.mp4"),
+    thumbnail: media("posters/project-27.jpg"),
+    aspectRatio: "1/1",
+    duration: "0:24",
+    software: ["Premiere Pro", "After Effects"],
+    status: "archive",
     series: "luso",
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.status === "featured");
+export const featuredProjects = projects
+  .filter((p) => p.status === "featured")
+  .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
 
 export const archiveProjects = projects.filter((p) => p.status !== "hidden");
 

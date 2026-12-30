@@ -2457,13 +2457,15 @@ body::after {
 }
 
 /* ---------- Selected work ---------- */
-.featured-grid,
-.featured-row {
+.featured-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 26px 26px;
 }
 .featured-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
   margin-top: 46px;
 }
 .series-band {
@@ -2592,7 +2594,7 @@ body::after {
   color: hsl(var(--foreground) / 0.45);
 }
 .service-card li::before {
-  content: "— ";
+  content: "/ ";
   color: hsl(var(--primary) / 0.8);
 }
 
