@@ -57,7 +57,7 @@ const translations = {
       ],
     },
     clients: {
-      label: "Selected work for",
+      label: "Clients & series",
       names: ["Spotify Portugal", "luso日本語", "Angolano Explica"],
     },
     home: {
@@ -335,7 +335,7 @@ const translations = {
       ],
     },
     clients: {
-      label: "Trabalho para",
+      label: "Clientes e séries",
       names: ["Spotify Portugal", "luso日本語", "Angolano Explica"],
     },
     home: {
@@ -619,7 +619,7 @@ const translations = {
       ],
     },
     clients: {
-      label: "制作実績",
+      label: "クライアント・シリーズ",
       names: ["Spotify Portugal", "luso日本語", "Angolano Explica"],
     },
     home: {
