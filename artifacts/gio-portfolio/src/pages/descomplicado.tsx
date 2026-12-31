@@ -114,7 +114,7 @@ const copy: Record<"pt" | "en" | "jp", Copy> = {
     failed: "いま登録できませんでした。1分ほどおいて、もう一度お試しください。",
     unavailable:
       "メール配信が一時的に止まっています。gio@lusonihongo.com にご連絡いただければ、PDFを直接お送りします。",
-    successTitle: "送信しました。",
+    successTitle: "PDFをお送りしました。",
     successBody:
       "1分以内に受信箱をご確認ください。見当たらない場合は、迷惑メールやプロモーションのフォルダもご確認のうえ、安全な送信元として登録してください。",
     successAgain: "別のメールアドレスを使う",
@@ -128,7 +128,7 @@ const copy: Record<"pt" | "en" | "jp", Copy> = {
     courseEyebrow: "次のステップ",
     courseTitle: "PDFから、コースへ",
     courseBody:
-      "Japonês Descomplicado は入口です。Luso Nihongo のコースでは、ここからゼロから上級まで、レッスンと練習問題、目的別の学習ルートで学べます。",
+      "Japonês Descomplicado は入口です。Luso Nihongo のコースでは、ゼロから上級まで、レッスンと練習問題、目的別の学習ルートで学べます。",
     courseCta: "Luso Nihongo でコースを見る",
     courseNote: "ポルトガル語話者のために作られた、ポルトガル語のプラットフォームです。",
   },
