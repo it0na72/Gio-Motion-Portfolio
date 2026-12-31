@@ -121,6 +121,30 @@ export const projects: Project[] = [
     status: "featured",
   },
   {
+    slug: "project-25",
+    title: {
+      en: "The Luso Nihongo platform",
+      pt: "Plataforma do Luso日本語",
+      jp: "Luso Nihongo のプラットフォーム",
+    },
+    client: "luso日本語",
+    category: "MOTION DESIGN",
+    description: {
+      en: "A 14 second ad for luso日本語. It opens on the free trial, shows how a lesson gets completed, walks through the course pathways and closes on the site as the call to action. Minimal and Apple inspired: keep it clean and let the product speak for itself.",
+      pt: "Um anúncio de 14 segundos para o luso日本語. Arranca no teste gratuito, mostra como se conclui uma aula, percorre os vários caminhos do curso e fecha no site como chamada à ação. Minimalista e inspirado na Apple: manter limpo e deixar o produto falar por si.",
+      jp: "luso日本語の14秒広告。無料トライアルから始まり、レッスンの完了のしかた、コースの複数のルートを見せ、最後はサイトへの誘導で終わります。Appleを意識したミニマルな構成で、余計なものを削ぎ落とし、プロダクトそのものに語らせます。",
+    },
+    videoUrl: media("project-25.m4v"),
+    loopUrl: media("loops/project-25.mp4"),
+    thumbnail: media("posters/project-25.jpg"),
+    aspectRatio: "1/1",
+    duration: "0:14",
+    software: ["After Effects", "Premiere Pro"],
+    rank: 2,
+    status: "featured",
+    series: "luso",
+  },
+  {
     slug: "project-02",
     title: {
       en: "Course launch video",
@@ -140,7 +164,7 @@ export const projects: Project[] = [
     aspectRatio: "4/3",
     duration: "0:29",
     software: ["After Effects", "Premiere Pro"],
-    rank: 2,
+    rank: 3,
     status: "featured",
     series: "luso",
   },
@@ -212,10 +236,10 @@ export const projects: Project[] = [
   {
     slug: "project-06",
     title: {
-      en: "Passar horas na frente",
-      pt: "Passar horas na frente",
-      jp: "画面の前で過ごす時間",
-  },
+      en: "Dynamic intro",
+      pt: "Introdução dinâmica",
+      jp: "ダイナミックなイントロ",
+    },
     category: "MOTION DESIGN",
     description: {
       en: "A fast paced intro in the style of Shadow, the Brazilian motion design channel. It is here to show I can also cut an opening that grabs attention, not only the clean, quiet Apple register.",
@@ -228,7 +252,7 @@ export const projects: Project[] = [
     aspectRatio: "4/3",
     duration: "0:13",
     software: ["After Effects", "Premiere Pro"],
-    rank: 3,
+    rank: 4,
     status: "featured",
   },
   {
@@ -628,30 +652,6 @@ export const projects: Project[] = [
     series: "conversas",
   },
   {
-    slug: "project-25",
-    title: {
-      en: "The Luso Nihongo platform",
-      pt: "Plataforma do Luso日本語",
-      jp: "Luso Nihongo のプラットフォーム",
-    },
-    client: "luso日本語",
-    category: "MOTION DESIGN",
-    description: {
-      en: "A 14 second ad for luso日本語. It opens on the free trial, shows how a lesson gets completed, walks through the course pathways and closes on the site as the call to action. Minimal and Apple inspired: keep it clean and let the product speak for itself.",
-      pt: "Um anúncio de 14 segundos para o luso日本語. Arranca no teste gratuito, mostra como se conclui uma aula, percorre os vários caminhos do curso e fecha no site como chamada à ação. Minimalista e inspirado na Apple: manter limpo e deixar o produto falar por si.",
-      jp: "luso日本語の14秒広告。無料トライアルから始まり、レッスンの完了のしかた、コースの複数のルートを見せ、最後はサイトへの誘導で終わります。Appleを意識したミニマルな構成で、余計なものを削ぎ落とし、プロダクトそのものに語らせます。",
-    },
-    videoUrl: media("project-25.m4v"),
-    loopUrl: media("loops/project-25.mp4"),
-    thumbnail: media("posters/project-25.jpg"),
-    aspectRatio: "1/1",
-    duration: "0:14",
-    software: ["After Effects", "Premiere Pro"],
-    rank: 5,
-    status: "featured",
-    series: "luso",
-  },
-  {
     slug: "project-26",
     title: {
       en: "Japanese with Manga: Bleach",
@@ -671,7 +671,7 @@ export const projects: Project[] = [
     aspectRatio: "1/1",
     duration: "1:34",
     software: ["After Effects", "Premiere Pro"],
-    rank: 4,
+    rank: 5,
     status: "featured",
     series: "luso",
   },
@@ -704,7 +704,15 @@ export const featuredProjects = projects
   .filter((p) => p.status === "featured")
   .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
 
-export const archiveProjects = projects.filter((p) => p.status !== "hidden");
+// Motion design always sits on top of the archive, video editing below it.
+const categoryOrder: Record<Project["category"], number> = {
+  "MOTION DESIGN": 0,
+  "VIDEO EDITING": 1,
+};
+
+export const archiveProjects = projects
+  .filter((p) => p.status !== "hidden")
+  .sort((a, b) => categoryOrder[a.category] - categoryOrder[b.category]);
 
 export const visibleProjects = archiveProjects;
 

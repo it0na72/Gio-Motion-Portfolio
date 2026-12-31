@@ -80,7 +80,7 @@ const translations = {
           title: "Launch and product videos",
           body: "One film that explains what the product does and why it matters. Script, storyboard, motion, sound.",
           points: [
-            "60–90 seconds",
+            "30 seconds",
             "2 revision rounds",
             "Source files included",
           ],
@@ -362,7 +362,7 @@ const translations = {
           title: "Vídeos de lançamento e produto",
           body: "Um filme que explica o que o produto faz e porque importa. Guião, storyboard, motion e som.",
           points: [
-            "60 a 90 segundos",
+            "30 segundos",
             "2 rondas de revisão",
             "Ficheiros-fonte incluídos",
           ],
@@ -645,7 +645,7 @@ const translations = {
         {
           title: "ローンチ・プロダクト映像",
           body: "プロダクトの価値と選ばれる理由を、1本の映像で伝えます。構成、絵コンテ、モーション、サウンドまで。",
-          points: ["60〜90秒", "修正2回", "素材ファイル付き"],
+          points: ["30秒", "修正2回", "素材ファイル付き"],
         },
         {
           title: "モーションシステム",

@@ -30,15 +30,20 @@ LOOP_SECONDS = 7
 # seconds. The output length is (end - start) / speed. Anything not listed
 # keeps the automatic frame picker and a plain 7s window.
 LOOP_WINDOWS = {
+    # Spotify: the listening party only gets going after the first second
+    "project-01": (1.0, 8.0, 1.0),
     # intro quote, the piece opens with kinetic type instead of photos
     "project-03": (0.0, 7.0, 1.0),
     # the manga lessons all open on the topic with motion, so start at 0
     "project-05": (0.0, 11.0, 1.0),
+    # shadow style intro, kinetic type from the first frame
+    "project-06": (0.0, 7.0, 1.0),
+    "project-08": (0.0, 14.0, 2.0),
     "project-22": (0.0, 2.0, 1.0),
-    "project-23": (0.0, 14.0, 2.0),
+    "project-23": (0.0, 7.0, 1.0),
     "project-26": (0.0, 3.0, 1.0),
     "project-27": (0.0, 14.0, 2.0),
-    "project-07": (0.0, 14.0, 2.0),
+    "project-07": (0.0, 7.0, 1.0),
     "project-17": (0.0, 14.0, 2.0),
     "project-09": (11.0, 21.0, 1.0),
     "project-11": (6.0, 16.0, 1.0),
