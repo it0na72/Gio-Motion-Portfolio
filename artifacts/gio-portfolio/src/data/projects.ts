@@ -299,8 +299,8 @@ export const projects: Project[] = [
   {
     slug: "project-10",
     title: {
-      en: "Angolano Explica: a proverb",
-      pt: "Angolano Explica: tem um provérbio",
+      en: "Angolano Explica: proverbs",
+      pt: "Angolano Explica: provérbios",
       jp: "Angolano Explica: ことわざ",
     },
     category: "MOTION DESIGN",
@@ -365,9 +365,9 @@ export const projects: Project[] = [
   {
     slug: "project-13",
     title: {
-      en: "Angolano Explica: second phrase",
-      pt: "Angolano Explica: segunda frase",
-      jp: "Angolano Explica: 2つ目のフレーズ",
+      en: "Angolano Explica: tipo/essa vibe",
+      pt: "Angolano Explica: tipo/essa vibe",
+      jp: "Angolano Explica: って感じ",
     },
     category: "MOTION DESIGN",
     description: {
@@ -429,9 +429,9 @@ export const projects: Project[] = [
   {
     slug: "project-16",
     title: {
-      en: "Worth reading?",
-      pt: "Vale a pena ler?",
-      jp: "読む価値はある？",
+      en: "The Art of Focus",
+      pt: "A arte do foco",
+      jp: "The Art of Focus",
     },
     category: "VIDEO EDITING",
     description: {
@@ -450,9 +450,9 @@ export const projects: Project[] = [
   {
     slug: "project-17",
     title: {
-      en: "BÃ 10 ANOS",
-      pt: "BÃ 10 ANOS",
-      jp: "BÃ 10周年",
+      en: "10 years of Japanese",
+      pt: "10 anos de japonês",
+      jp: "日本語10年",
     },
     category: "VIDEO EDITING",
     description: {
@@ -500,9 +500,9 @@ export const projects: Project[] = [
   {
     slug: "project-19",
     title: {
-      en: "First video with Marcy",
-      pt: "Primeiro vídeo com o Marcy",
-      jp: "Marcyとの初めての動画",
+      en: "Podcast",
+      pt: "Podcast",
+      jp: "ポッドキャスト",
     },
     category: "VIDEO EDITING",
     description: {
@@ -630,10 +630,10 @@ export const projects: Project[] = [
   {
     slug: "project-25",
     title: {
-      en: "Japanese with Games",
-      pt: "Japonês com Jogos",
-      jp: "ゲームで日本語",
-  },
+      en: "The Luso Nihongo platform",
+      pt: "Plataforma do Luso日本語",
+      jp: "Luso Nihongo のプラットフォーム",
+    },
     client: "luso日本語",
     category: "MOTION DESIGN",
     description: {
@@ -678,9 +678,9 @@ export const projects: Project[] = [
   {
     slug: "project-27",
     title: {
-      en: "Japonês Expresso: hook test",
-      pt: "Japonês Expresso: teste de hook",
-      jp: "日本語エクスプレス：フックテスト",
+      en: "The difficulty of learning Japanese",
+      pt: "A dificuldade de aprender japonês",
+      jp: "日本語を学ぶ難しさ",
     },
     client: "luso日本語",
     category: "MOTION DESIGN",

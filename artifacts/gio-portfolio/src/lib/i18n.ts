@@ -44,7 +44,7 @@ const translations = {
       headlineFirst: "Launch films that make a product",
       headlineSecond: "look inevitable.",
       description:
-        "I help SaaS teams and creators turn a product into a 60-second film: script, motion and sound, delivered in two weeks, in English, Portuguese or Japanese.",
+        "I help SaaS teams and creators turn a product into a 30-second film: script, motion and sound, delivered in two weeks, in English, Portuguese or Japanese.",
       based: "Based in Japan",
       availability: "Available worldwide",
       ctaPrimary: "Request a project",
@@ -322,7 +322,7 @@ const translations = {
       headlineFirst: "Filmes de lançamento que fazem um produto",
       headlineSecond: "parecer inevitável.",
       description:
-        "Ajudo equipas de SaaS e criadores a transformar um produto num filme de 60 segundos: guião, motion e som, entregue em duas semanas, em português, inglês ou japonês.",
+        "Ajudo equipas de SaaS e criadores a transformar um produto num filme de 30 segundos: guião, motion e som, entregue em duas semanas, em português, inglês ou japonês.",
       based: "Baseado no Japão",
       availability: "Disponível mundialmente",
       ctaPrimary: "Pedir um projeto",
@@ -606,7 +606,7 @@ const translations = {
       headlineFirst: "プロダクトを",
       headlineSecond: "「当然の選択」に見せる。",
       description:
-        "SaaSチームやクリエイターのプロダクトを、60秒の映像にします。構成・モーション・サウンドまで一貫して、2週間で納品。日本語・ポルトガル語・英語に対応しています。",
+        "SaaSチームやクリエイターのプロダクトを、30秒の映像にします。構成・モーション・サウンドまで一貫して、2週間で納品。日本語・ポルトガル語・英語に対応しています。",
       based: "日本を拠点に",
       availability: "世界中からの依頼に対応",
       ctaPrimary: "制作を相談する",
