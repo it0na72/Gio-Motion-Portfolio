@@ -48,6 +48,9 @@ jobs:
           mkdir -p artifacts/gio-portfolio/dist/public/descomplicado
           cp artifacts/gio-portfolio/dist/public/index.html artifacts/gio-portfolio/dist/public/descomplicado/index.html
 
+      - name: Give the PDF page its own title and social card
+        run: python3 scripts/descomplicado-meta.py artifacts/gio-portfolio/dist/public/descomplicado/index.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
