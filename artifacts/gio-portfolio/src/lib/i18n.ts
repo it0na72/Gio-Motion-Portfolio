@@ -49,7 +49,7 @@ const translations = {
       availability: "Available worldwide",
       ctaPrimary: "Request a project",
       ctaSecondary: "View work",
-      reelLabel: "Reel 2026",
+      reelLabel: "03 · Everything that happens once",
       meta: [
         { label: "Based in", value: "Japan" },
         { label: "Languages", value: "PT · EN · JP" },
@@ -77,7 +77,7 @@ const translations = {
       title: "Three ways to work together",
       items: [
         {
-          title: "Launch & product films",
+          title: "Launch and product videos",
           body: "One film that explains what the product does and why it matters. Script, storyboard, motion, sound.",
           points: [
             "60–90 seconds",
@@ -100,7 +100,7 @@ const translations = {
           points: [
             "9:16, 1:1, 16:9",
             "Subtitles PT · EN · JP",
-            "Monthly retainers",
+            "Monthly retainer",
           ],
         },
       ],
@@ -327,7 +327,7 @@ const translations = {
       availability: "Disponível mundialmente",
       ctaPrimary: "Pedir um projeto",
       ctaSecondary: "Ver trabalho",
-      reelLabel: "Reel 2026",
+      reelLabel: "03 · Tudo o que acontece uma vez",
       meta: [
         { label: "Baseado em", value: "Japão" },
         { label: "Idiomas", value: "PT · EN · JP" },
@@ -359,7 +359,7 @@ const translations = {
       title: "Três formas de trabalharmos juntos",
       items: [
         {
-          title: "Filmes de lançamento e produto",
+          title: "Vídeos de lançamento e produto",
           body: "Um filme que explica o que o produto faz e porque importa. Guião, storyboard, motion e som.",
           points: [
             "60 a 90 segundos",
@@ -382,7 +382,7 @@ const translations = {
           points: [
             "9:16, 1:1, 16:9",
             "Legendas PT · EN · JP",
-            "Avenças mensais",
+            "Mensalidade",
           ],
         },
       ],
@@ -611,7 +611,7 @@ const translations = {
       availability: "世界中からの依頼に対応",
       ctaPrimary: "制作を相談する",
       ctaSecondary: "作品を見る",
-      reelLabel: "リール 2026",
+      reelLabel: "03 · 一度きりのこと",
       meta: [
         { label: "拠点", value: "日本" },
         { label: "対応言語", value: "PT · EN · JP" },

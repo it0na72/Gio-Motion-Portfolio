@@ -448,7 +448,7 @@ body::after {
 }
 .hero-copy {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
   align-items: end;
   gap: 30px;
   margin-top: 44px;
@@ -954,6 +954,27 @@ body::after {
   color: hsl(var(--foreground) / 0.72);
   font-size: 14px;
   line-height: 1.75;
+}
+.project-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 12px 18px;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-family: var(--app-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background 0.2s var(--ease-editorial),
+    color 0.2s var(--ease-editorial);
+}
+.project-detail-link:hover {
+  background: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
 }
 .project-detail-metadata {
   display: grid;
@@ -2797,8 +2818,8 @@ body::after {
 }
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 64px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 48px;
   align-items: start;
 }
 .hero-main {
@@ -2816,24 +2837,22 @@ body::after {
 .hero-reel {
   position: relative;
   overflow: hidden;
-  background: hsl(var(--foreground) / 0.06);
 }
 .hero-reel video {
   display: block;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  background: hsl(var(--foreground) / 0.06);
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 .hero-reel-label {
-  position: absolute;
-  bottom: 10px;
-  left: 12px;
+  display: block;
+  padding: 10px 0 0;
   font-family: var(--app-font-mono);
-  font-size: 8px;
+  font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: #fff;
-  mix-blend-mode: difference;
+  color: hsl(var(--foreground) / 0.5);
 }
 .hero-aside .hero-meta {
   display: grid;
@@ -2846,8 +2865,8 @@ body::after {
 
 @media (max-width: 1180px) {
   .hero-layout {
-    grid-template-columns: minmax(0, 1fr) 260px;
-    gap: 40px;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 36px;
   }
 }
 @media (max-width: 900px) {
@@ -2856,7 +2875,7 @@ body::after {
     gap: 40px;
   }
   .hero-reel video {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
   }
   .hero-aside {
     gap: 20px;

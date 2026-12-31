@@ -78,6 +78,7 @@ import { ThemeProvider, useTheme } from "@/lib/theme";
 import { trackPageView } from "@/lib/track";
 
 const AnalyticsPage = lazy(() => import("@/pages/analytics"));
+const DescomplicadoPage = lazy(() => import("@/pages/descomplicado"));
 import "@/index.css";
 
 const queryClient = new QueryClient();
@@ -1035,6 +1036,23 @@ function ProjectDetailDialog({ project }: { project: Project }) {
             {project.client ? ` · ${project.client}` : ""}
           </p>
           <p className="project-detail-description">{description}</p>
+          {project.link &&
+            (project.link.external ? (
+              <a
+                className="project-detail-link"
+                href={project.link.href}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                {localized(project.link.label, language)}{" "}
+                <ArrowUpRight size={14} strokeWidth={1.3} />
+              </a>
+            ) : (
+              <Link className="project-detail-link" href={project.link.href}>
+                {localized(project.link.label, language)}{" "}
+                <ArrowUpRight size={14} strokeWidth={1.3} />
+              </Link>
+            ))}
           <dl className="project-detail-metadata">
             {seriesItem && (
               <div>
@@ -1695,6 +1713,11 @@ function Router() {
           <Route path="/analytics">
             <Suspense fallback={null}>
               <AnalyticsPage />
+            </Suspense>
+          </Route>
+          <Route path="/descomplicado">
+            <Suspense fallback={null}>
+              <DescomplicadoPage />
             </Suspense>
           </Route>
           <Route path="/about" component={About} />

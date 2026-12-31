@@ -25,6 +25,8 @@ export type Project = {
   series?: string;
   /** Lower comes first on the homepage. Only used for featured projects. */
   rank?: number;
+  /** Optional call to action shown in the project dialog. */
+  link?: { href: string; label: Localized; external?: boolean };
 };
 
 export type Series = {
@@ -121,9 +123,9 @@ export const projects: Project[] = [
   {
     slug: "project-02",
     title: {
-      en: "Course launch film",
-      pt: "Filme de lançamento do curso",
-      jp: "コースローンチフィルム",
+      en: "Course launch video",
+      pt: "Vídeo de lançamento do curso",
+      jp: "コースローンチ映像",
   },
     client: "luso日本語",
     category: "MOTION DESIGN",
@@ -216,9 +218,9 @@ export const projects: Project[] = [
   },
     category: "MOTION DESIGN",
     description: {
-      en: "Big rough Portuguese phrases on grainy paper-style cards, then a quick outdoor shot. Loud words, fast cuts, and a texture that looks printed rather than rendered.",
-      pt: "Frases grandes em português em cartões granulados, estilo papel, e depois um plano rápido no exterior. Palavras grandes, cortes rápidos e uma textura que parece impressa.",
-      jp: "ざらついた紙のようなカードに大きなポルトガル語のフレーズ、そのあと屋外の短いカット。大きな言葉と速いカット割り、印刷物のような質感です。",
+      en: "A fast paced intro in the style of Shadow, the Brazilian motion design channel. It is here to show I can also cut an opening that grabs attention, not only the clean, quiet Apple register.",
+      pt: "Uma introdução rápida no estilo do Shadow, o canal brasileiro de motion design. Existe para mostrar que também faço aberturas que prendem a atenção, e não só o registo limpo e calmo da Apple.",
+      jp: "ブラジルのモーションデザインチャンネル、Shadowのスタイルで作った高速なイントロ。Apple系の静かで整理された表現だけでなく、目を引くオープニングも作れることを示すための映像です。",
     },
     videoUrl: media("project-06.mp4"),
     loopUrl: media("loops/project-06.mp4"),
@@ -232,9 +234,9 @@ export const projects: Project[] = [
   {
     slug: "project-07",
     title: {
-      en: "Suécia",
-      pt: "Suécia",
-      jp: "スウェーデン",
+      en: "Last days in the UK",
+      pt: "Últimos dias no Reino Unido",
+      jp: "イギリス最後の日々",
     },
     category: "VIDEO EDITING",
     description: {
@@ -259,9 +261,9 @@ export const projects: Project[] = [
     },
     category: "VIDEO EDITING",
     description: {
-      en: "A vertical conversation with two speakers in stacked windows. Japanese and Portuguese subtitles sit on top so you can follow both sides.",
-      pt: "Uma conversa vertical com duas pessoas em janelas empilhadas. Legendas em japonês e português por cima, para acompanhar os dois lados.",
-      jp: "2人が上下に並んだ縦型の会話動画。日本語とポルトガル語の字幕を重ねて、両方の話が追えるようにしています。",
+      en: "The first episode of the series where I start speaking Japanese out of nowhere with Japanese people and film the reaction. Here, an older man did not believe I could speak it. Heavy on effects and memes.",
+      pt: "O primeiro episódio da série em que falo japonês do nada com japoneses e filmo a reação. Aqui, um senhor mais velho não acreditou que eu falava japonês. Edição cheia de efeitos e memes.",
+      jp: "日本人に突然日本語で話しかけ、その反応を撮るシリーズの第1回。この回は、年配の男性が私が日本語を話せるとは信じてくれませんでした。エフェクトとミーム多めの編集です。",
     },
     videoUrl: media("project-08.mp4"),
     loopUrl: media("loops/project-08.mp4"),
@@ -303,9 +305,9 @@ export const projects: Project[] = [
     },
     category: "MOTION DESIGN",
     description: {
-      en: "The series title card, the presenter in a round crop, then the phrase broken down. The three flags sit in the corner so the audience knows exactly who is talking to whom.",
-      pt: "O cartão de abertura da série, o apresentador num recorte redondo e depois a frase decomposta. As três bandeiras ficam no canto, para se perceber para quem se está a falar.",
-      jp: "シリーズのタイトルカード、丸く切り抜いたプレゼンター、そしてフレーズの分解。3つの国旗を隅に置いて、誰に向けた番組かが一目で分かります。",
+      en: "A stronger expression than usual, and hard to translate literally. The motion takes over halfway with a shape morph, holding attention while the explanation moves.",
+      pt: "Uma expressão mais forte do que o costume e difícil de traduzir à letra. O motion entra a meio com um shape morph para segurar a atenção enquanto a explicação avança.",
+      jp: "いつもより強い表現で、直訳しにくい言い回し。途中でシェイプモーフのモーションが入り、説明が進む間も注意を引きつけます。",
     },
     videoUrl: media("project-10.mp4"),
     loopUrl: media("loops/project-10.mp4"),
@@ -325,9 +327,9 @@ export const projects: Project[] = [
     },
     category: "MOTION DESIGN",
     description: {
-      en: "A short, punchy episode built on one joke: what I look like at four in the morning. The number does the work, the rest is timing.",
-      pt: "Um episódio curto e directo construído sobre uma piada: como fico às quatro da manhã. O número faz o trabalho, o resto é tempo.",
-      jp: "「朝4時の自分」という1つのネタで作った短い回。数字が主役で、あとはタイミングだけです。",
+      en: "Kuchisabishii, a Japanese word Portuguese does not have: eating without hunger, just because the mouth is bored. The episode explains the word and what it says about the language.",
+      pt: "Kuchisabishii, uma palavra japonesa que o português não tem: comer sem fome, só porque a boca está aborrecida. O episódio explica a palavra e o que ela diz sobre a língua.",
+      jp: "口寂しい。ポルトガル語にはない日本語で、空腹ではないのに口が寂しくて食べてしまうこと。言葉の意味と、それが日本語について何を語るかを説明します。",
     },
     videoUrl: media("project-11.mp4"),
     loopUrl: media("loops/project-11.mp4"),
@@ -369,9 +371,9 @@ export const projects: Project[] = [
     },
     category: "MOTION DESIGN",
     description: {
-      en: "A phrase card, a manga still and a quick cut back to the presenter. Big Portuguese labels do the explaining; the Japanese stays visible the whole time.",
-      pt: "Um cartão de frase, uma imagem de manga e um corte rápido para o apresentador. As etiquetas grandes em português explicam; o japonês nunca sai do ecrã.",
-      jp: "フレーズカード、マンガの1コマ、そしてプレゼンターへ戻る速いカット。大きなポルトガル語のラベルが説明し、日本語はずっと画面に残ります。",
+      en: "An expression that fits almost anything and changes meaning with the tone. A 3D camera moves through the composition to keep retention while the explanation runs.",
+      pt: "Uma expressão que serve para quase tudo e muda de sentido com o tom. Uma câmara 3D atravessa a composição para manter a retenção enquanto a explicação corre.",
+      jp: "「って感じ」。ほとんど何にでも使えて、口調で意味が変わる表現。説明が続く間も見続けてもらえるよう、3Dカメラが画面を横切ります。",
     },
     videoUrl: media("project-13.mp4"),
     loopUrl: media("loops/project-13.mp4"),
@@ -391,9 +393,9 @@ export const projects: Project[] = [
     },
     category: "VIDEO EDITING",
     description: {
-      en: "A relaxed close-up conversation cut between a few warm-lit shots. Portuguese subtitles, crop changes and small reaction moments keep it moving.",
-      pt: "Uma conversa descontraída em grande plano, cortada entre vários planos com luz quente. Legendas em português, mudanças de enquadramento e pequenos momentos de reação mantêm o ritmo.",
-      jp: "暖かい光の中、何カットかをつないだリラックスした近距離の会話。ポルトガル語の字幕、クロップの変化、小さなリアクションでテンポを保っています。",
+      en: "Lunch at a Michelin starred restaurant with a Japanese friend. A looser edit, with memes, reactions and references running through it, instead of the tight rhythm of the rest of the archive.",
+      pt: "Um almoço num restaurante com estrela Michelin, com um amigo japonês. Edição mais solta, com memes, reações e referências pelo meio, em vez do ritmo apertado do resto do arquivo.",
+      jp: "日本人の友人と行ったミシュラン一つ星の店での昼食。他の映像のような速いテンポではなく、ミームやリアクション、小ネタを挟んだゆるい編集です。",
     },
     videoUrl: media("project-14.mp4"),
     loopUrl: media("loops/project-14.mp4"),
@@ -412,9 +414,9 @@ export const projects: Project[] = [
     },
     category: "VIDEO EDITING",
     description: {
-      en: "A vertical screen recording of a map and place listings, matching names with photos and detail cards. The camera stays close to the phone as the map moves between stops.",
-      pt: "Uma gravação de ecrã vertical de um mapa e lista de locais, com nomes, fotos e cartões de detalhes. A câmara fica perto do telemóvel enquanto o mapa passa de paragem em paragem.",
-      jp: "地図と場所リストの縦型画面収録。場所の名前に写真や詳細カードを合わせています。地図が各スポットに移るあいだ、スマホ画面に寄ったまま見せます。",
+      en: "An Instagram trend: my clips placed inside Google Maps screenshots of the places. A way to show pieces of Japan without making a vlog.",
+      pt: "Uma trend do Instagram: os meus vídeos metidos dentro das capturas do Google Maps dos lugares. Uma forma de mostrar pedaços do Japão sem fazer um vlog.",
+      jp: "Instagramのトレンドに乗せた一本。場所のGoogleマップのスクリーンショットの中に、自分の映像を入れ込んでいます。vlogにせずに日本の一部を見せる方法です。",
     },
     videoUrl: media("project-15.mp4"),
     loopUrl: media("loops/project-15.mp4"),
@@ -433,9 +435,9 @@ export const projects: Project[] = [
     },
     category: "VIDEO EDITING",
     description: {
-      en: "A personal vertical montage: a book and a puzzle cube, then streets, food and footage in Japan. Short captions and quick cuts carry it from small details to wider travel moments.",
-      pt: "Uma montagem vertical pessoal: um livro e um cubo mágico, depois ruas, comida e imagens no Japão. Legendas curtas e cortes rápidos levam dos pequenos detalhes aos momentos de viagem.",
-      jp: "本とパズルキューブから、日本の街並み、食べ物、映像へとつなぐ個人的な縦型モンタージュ。短いキャプションと速いカットで、小さなディテールから旅の瞬間へ広がります。",
+      en: "A review of Dan Koe's book with a cinematic treatment. I say what I liked and what I did not, but through storytelling and from my own perspective, not as a list of points.",
+      pt: "Uma review do livro do Dan Koe com tratamento cinematográfico. Digo o que gostei e o que não gostei, mas por storytelling e com a minha perspectiva à frente, em vez de uma lista de pontos.",
+      jp: "Dan Koeの著書のレビューを、映画的な処理で。良かった点とそうでなかった点を、箇条書きではなく、ストーリーテリングと自分の視点で語ります。",
     },
     videoUrl: media("project-16.mp4"),
     loopUrl: media("loops/project-16.mp4"),
@@ -454,9 +456,9 @@ export const projects: Project[] = [
     },
     category: "VIDEO EDITING",
     description: {
-      en: "A city piece for a ten-year anniversary. Big type over street footage, cut fast enough that the words land before the next shot arrives.",
-      pt: "Uma peça de cidade para um décimo aniversário. Tipografia grande sobre imagens de rua, cortada depressa o suficiente para as palavras chegarem antes do plano seguinte.",
-      jp: "10周年のための街の映像。街の映像に大きなタイポを重ね、次のカットが来る前に言葉が届くテンポで切っています。",
+      en: "Ten years of studying Japanese, condensed. What I learned, what I would do differently and what I would tell someone starting today.",
+      pt: "Dez anos a estudar japonês, resumidos. O que aprendi, o que teria feito de outra maneira e o que diria a quem está a começar hoje.",
+      jp: "日本語を学んだ10年をまとめた一本。学んだこと、違うやり方をすればよかったこと、そして今日から始める人に伝えたいこと。",
     },
     videoUrl: media("project-17.mp4"),
     loopUrl: media("loops/project-17.mp4"),
@@ -475,9 +477,9 @@ export const projects: Project[] = [
     },
     category: "VIDEO EDITING",
     description: {
-      en: "A vertical lesson reel with the presenter in the corner and the Japanese text taking most of the frame. Useful as a study clip, dense as a poster.",
-      pt: "Um reel vertical de aula, com o apresentador no canto e o texto japonês a ocupar quase todo o ecrã. Útil como clip de estudo, denso como cartaz.",
-      jp: "隅にプレゼンター、画面のほとんどを日本語のテキストが占める縦型のレッスン動画。学習用のクリップとしては有用ですが、ポスターとしては情報量が多めです。",
+      en: "The launch of Japonês Descomplicado, a PDF that teaches the essentials of Japanese in a simple way, written for Portuguese speakers. The video introduces the book and opens the door to the full course.",
+      pt: "O lançamento do Japonês Descomplicado, um PDF que ensina o essencial do japonês de forma simples, pensado para lusófonos. O vídeo apresenta o livro e abre a porta ao curso completo.",
+      jp: "ポルトガル語話者向けに、日本語の基本をわかりやすくまとめたPDF教材「Japonês Descomplicado」のローンチ映像。本を紹介し、本編コースへつなげます。",
     },
     videoUrl: media("project-18.mp4"),
     loopUrl: media("loops/project-18.mp4"),
@@ -486,6 +488,14 @@ export const projects: Project[] = [
     duration: "1:33",
     software: ["Premiere Pro", "After Effects"],
     status: "hidden",
+    link: {
+      href: "/descomplicado",
+      label: {
+        en: "Get the free PDF",
+        pt: "Receber o PDF gratuito",
+        jp: "無料PDFを受け取る",
+      },
+    },
   },
   {
     slug: "project-19",
@@ -496,9 +506,9 @@ export const projects: Project[] = [
     },
     category: "VIDEO EDITING",
     description: {
-      en: "A bright pink, social-style video about favourite YouTubers. Two-person clips, creator tiles, big text cards and a like counter that never quite behaves.",
-      pt: "Um vídeo cor-de-rosa vivo, ao estilo das redes, sobre youtubers favoritos. Clips a dois, cartões de criadores, texto grande e um contador de likes que nunca se porta bem.",
-      jp: "好きなYouTuberについての、鮮やかなピンクのSNS風動画。2人のクリップ、クリエイターのタイル、大きなテキストカード、そして言うことを聞かないいいねカウンター。",
+      en: "A clip from a podcast I was on, with motion design on the question that opens it. The question was simple: which social networks did I use first.",
+      pt: "Um corte de um podcast em que participo, com motion design na pergunta que abre o vídeo. A pergunta era simples: quais foram as primeiras redes sociais que usei.",
+      jp: "出演したポッドキャストの切り抜き。冒頭の質問にはモーションデザインを付けています。質問は「最初に使ったSNSは何か」というシンプルなものでした。",
     },
     videoUrl: media("project-19.mp4"),
     loopUrl: media("loops/project-19.mp4"),
@@ -539,9 +549,9 @@ export const projects: Project[] = [
     },
     category: "VIDEO EDITING",
     description: {
-      en: "A fast montage of Japanese interiors, streets and food. A distorted title gives way to full-colour footage with short, punchy overlays.",
-      pt: "Uma montagem rápida de interiores, ruas e comida do Japão. Um título distorcido dá lugar a imagens a cores com textos curtos e fortes.",
-      jp: "日本の室内、街、食べ物を見せるテンポの速いモンタージュ。歪んだタイトルからフルカラーの映像に変わり、短くはっきりしたテキストを重ねます。",
+      en: "A montage cut to the beat from a trip to Japan. Match cuts stitch the shots together, with chromatic aberration, glow and halation for a filmic bloom.",
+      pt: "Uma montagem ao ritmo da música sobre uma viagem ao Japão. Match cuts a ligar planos, com aberração cromática, glow e halation a dar o brilho de película.",
+      jp: "日本旅行の映像を音楽のビートに合わせて編集。ショットをつなぐマッチカットに、色収差、グロー、ハレーションでフィルムのような滲みを加えています。",
     },
     videoUrl: media("project-21.mp4"),
     loopUrl: media("loops/project-21.mp4"),
@@ -604,9 +614,9 @@ export const projects: Project[] = [
     },
     category: "VIDEO EDITING",
     description: {
-      en: "Two people in stacked portrait windows, with Japanese captions and Portuguese subtitles around them. The layout holds while the highlighted text changes.",
-      pt: "Duas pessoas em janelas verticais empilhadas, com legendas em japonês e português à volta. O layout mantém-se enquanto o texto destacado muda.",
-      jp: "縦長の窓に上下に並んで話す2人と、その周りの日本語キャプションとポルトガル語字幕。レイアウトは変えずに、ハイライトされる文字だけが変わります。",
+      en: "A conversation with a Japanese woman who does not want to marry a Japanese man. One of the best performing videos on my channels, because it shows an opinion about Japan that is rarely heard. We spent the rest of it on why.",
+      pt: "Uma conversa com uma japonesa que não quer casar com japoneses. Um dos vídeos com mais alcance nas redes, porque mostra uma opinião sobre o Japão que quase nunca se ouve. Ficámos a falar do porquê.",
+      jp: "日本人と結婚したくないという日本人女性との対談。日本のイメージと違う意見が聞けるという理由で、SNSで最も伸びた動画のひとつです。なぜそう思うのかを話しました。",
     },
     videoUrl: media("project-24.mp4"),
     loopUrl: media("loops/project-24.mp4"),
@@ -675,9 +685,9 @@ export const projects: Project[] = [
     client: "luso日本語",
     category: "MOTION DESIGN",
     description: {
-      en: "Twenty four seconds to stop a scroll. Meme cuts, a manga panel, then hard cuts into the product screens: the three alphabets, manga lessons, the check-in phrase, the community. Built as a hook test, not as a film.",
-      pt: "Vinte e quatro segundos para parar o scroll. Cortes de meme, um painel de manga e cortes secos para os ecrãs do produto: os três alfabetos, aulas com manga, a frase do check-in, a comunidade. Feito como teste de hook, não como filme.",
-      jp: "スクロールを止めるための24秒。ミームのカット、マンガのコマ、そして製品画面へのハードカット。3つの文字、マンガの授業、チェックインの一言、コミュニティ。映像作品ではなく、フックのテストとして作りました。",
+      en: "A hook test for Japonês Expresso. The hook is how hard Japanese is because of the three alphabets, and the answer is the platform: everything laid out so you never have to think about the next step.",
+      pt: "Um teste de hook para o Japonês Expresso. O gancho é a dificuldade de aprender japonês por causa dos três alfabetos, e a resposta é a plataforma: tudo organizado para não teres de pensar no passo seguinte.",
+      jp: "「Japonês Expresso」のフック検証。3つの文字体系があるから日本語は難しいという導入に対して、次に何をすればいいか考えなくていいように全部を整理したプラットフォームを提示します。",
     },
     videoUrl: media("project-27.mp4"),
     loopUrl: media("loops/project-27.mp4"),
