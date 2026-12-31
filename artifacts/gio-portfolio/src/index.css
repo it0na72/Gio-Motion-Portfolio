@@ -347,7 +347,7 @@ body::after {
 }
 .nav-link {
   position: relative;
-  color: hsl(var(--foreground) / 0.55);
+  color: hsl(var(--foreground) / 0.72);
 }
 .nav-link::after,
 .footer-links a::after,
@@ -390,7 +390,7 @@ body::after {
   position: relative;
   padding: 0 0 3px;
   border: 0;
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
   background: transparent;
   cursor: pointer;
 }
@@ -489,7 +489,7 @@ body::after {
   line-height: 1.6;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: hsl(var(--foreground) / 0.52);
+  color: hsl(var(--foreground) / 0.72);
 }
 .selected-work-section {
   padding: 64px 0 150px;
@@ -521,7 +521,7 @@ body::after {
   padding: 0 0 5px;
   border: 0;
   background: none;
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
   cursor: pointer;
   transition: color 0.3s ease;
 }
@@ -709,7 +709,7 @@ body::after {
   border: 1px solid hsl(var(--background) / 0.75);
   border-radius: 50%;
   color: hsl(var(--background));
-  background: hsl(var(--foreground) / 0.45);
+  background: hsl(var(--foreground) / 0.72);
   transform: translate(-50%, -50%);
   cursor: pointer;
 }
@@ -832,7 +832,7 @@ body::after {
 .project-window-caption {
   max-width: calc(100% - 150px);
   overflow: hidden;
-  color: hsl(var(--foreground) / 0.52);
+  color: hsl(var(--foreground) / 0.72);
   font-family: var(--app-font-mono);
   font-size: 10px;
   letter-spacing: 0.04em;
@@ -989,7 +989,7 @@ body::after {
   gap: 12px;
 }
 .project-detail-metadata dt {
-  color: hsl(var(--foreground) / 0.48);
+  color: hsl(var(--foreground) / 0.72);
   font-family: var(--app-font-mono);
   font-size: 10px;
   text-transform: uppercase;
@@ -1070,7 +1070,7 @@ body::after {
 }
 .project-kicker {
   margin: 9px 0 0;
-  color: hsl(var(--foreground) / 0.52);
+  color: hsl(var(--foreground) / 0.72);
 }
 .project-kicker span {
   color: hsl(var(--primary));
@@ -1146,7 +1146,7 @@ body::after {
   border-bottom: 1px solid hsl(var(--foreground) / 0.2);
 }
 .work-count {
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
 }
 .about-title {
   max-width: 1000px;
@@ -1164,7 +1164,7 @@ body::after {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: hsl(var(--foreground) / 0.48);
+  color: hsl(var(--foreground) / 0.72);
 }
 .about-lead strong {
   font-weight: inherit;
@@ -1182,7 +1182,7 @@ body::after {
   margin: 55px 0 0;
   font-size: 16px;
   line-height: 1.5;
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / 0.72);
 }
 .about-photo {
   display: block;
@@ -1233,7 +1233,7 @@ body::after {
 .contact-intro {
   max-width: 38ch;
   margin: 22px 0 0;
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / 0.72);
   font-size: 15px;
   line-height: 1.7;
 }
@@ -1259,7 +1259,7 @@ body::after {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: hsl(var(--foreground) / 0.48);
+  color: hsl(var(--foreground) / 0.72);
 }
 .contact-form .contact-field-error {
   display: block;
@@ -1307,7 +1307,7 @@ body::after {
   border-bottom: 1px solid hsl(var(--foreground) / 0.22);
 }
 .contact-form .contact-form-grid label > span {
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / 0.72);
 }
 .form-submit {
   display: inline-flex;
@@ -1364,7 +1364,7 @@ body::after {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: hsl(var(--foreground) / 0.56);
+  color: hsl(var(--foreground) / 0.72);
 }
 .project-heading {
   display: grid;
@@ -1415,7 +1415,7 @@ body::after {
   gap: 30px;
 }
 .notes-grid span {
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
 }
 .notes-grid p {
   margin: 13px 0 0;
@@ -1466,7 +1466,7 @@ body::after {
   font-size: 8px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: hsl(var(--foreground) / 0.47);
+  color: hsl(var(--foreground) / 0.72);
 }
 .site-footer {
   padding: 25px 0 30px;
@@ -1488,10 +1488,10 @@ body::after {
   line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: hsl(var(--foreground) / 0.55);
+  color: hsl(var(--foreground) / 0.72);
 }
 .footer-links {
-  color: hsl(var(--foreground) / 0.55);
+  color: hsl(var(--foreground) / 0.72);
 }
 .footer-links a,
 .social-links a {
@@ -1747,7 +1747,7 @@ body::after {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / 0.72);
 }
 .contact-form input,
 .contact-form textarea {
@@ -1908,7 +1908,7 @@ body::after {
   font-size: 17px;
 }
 .contact-date-calendar .rdp-weekday {
-  color: hsl(var(--foreground) / 0.48);
+  color: hsl(var(--foreground) / 0.72);
   font-family: var(--app-font-mono);
   font-size: 10px;
 }
@@ -2376,7 +2376,7 @@ body::after {
   letter-spacing: 0.12em;
 }
 .hero-meta-item span {
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
 }
 .hero-meta-item strong {
   font-weight: 400;
@@ -2397,7 +2397,7 @@ body::after {
 }
 .clients-strip .eyebrow {
   flex: 0 0 auto;
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
 }
 .client-list {
   display: flex;
@@ -2448,7 +2448,7 @@ body::after {
   font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.11em;
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
 }
 .card-index {
   flex: 0 0 auto;
@@ -2598,7 +2598,7 @@ body::after {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.62;
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / 0.72);
 }
 .service-card ul {
   display: grid;
@@ -2612,7 +2612,7 @@ body::after {
   font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
 }
 .service-card li::before {
   content: "/ ";
@@ -2656,7 +2656,7 @@ body::after {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.62;
-  color: hsl(var(--foreground) / 0.68);
+  color: hsl(var(--foreground) / 0.72);
 }
 .process-when {
   display: inline-block;
@@ -2665,7 +2665,7 @@ body::after {
   font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.11em;
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
 }
 
 /* ---------- Archive ---------- */
@@ -2699,7 +2699,7 @@ body::after {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
 }
 .archive-grid {
   display: grid;
@@ -2711,7 +2711,7 @@ body::after {
   padding: 60px 0;
   font-family: var(--app-font-serif);
   font-size: 26px;
-  color: hsl(var(--foreground) / 0.5);
+  color: hsl(var(--foreground) / 0.72);
 }
 .archive-back {
   margin-top: 64px;
@@ -2723,7 +2723,7 @@ body::after {
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: hsl(var(--foreground) / 0.45);
+  color: hsl(var(--foreground) / 0.72);
 }
 
 @media (max-width: 1000px) {
@@ -2852,7 +2852,7 @@ body::after {
   font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: hsl(var(--foreground) / 0.5);
+  color: hsl(var(--foreground) / 0.72);
 }
 .hero-aside .hero-meta {
   display: grid;

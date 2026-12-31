@@ -26,8 +26,33 @@ WORK.mkdir(exist_ok=True)
 
 LOOP_SECONDS = 7
 
-# hand-picked poster/loop timestamps for clips the scorer gets wrong
-OVERRIDES = {"project-02": 14.0, "project-09": 28.0, "project-26": 32.0, "project-27": 1.0, "project-25": 10.0}
+# Explicit loop windows, picked by Gio: slug -> (start, end, speed) in source
+# seconds. The output length is (end - start) / speed. Anything not listed
+# keeps the automatic frame picker and a plain 7s window.
+LOOP_WINDOWS = {
+    # intro quote, the piece opens with kinetic type instead of photos
+    "project-03": (0.0, 7.0, 1.0),
+    # the manga lessons all open on the topic with motion, so start at 0
+    "project-05": (0.0, 11.0, 2.0),
+    "project-22": (0.0, 14.0, 2.0),
+    "project-23": (0.0, 14.0, 2.0),
+    "project-26": (0.0, 14.0, 2.0),
+    "project-27": (0.0, 14.0, 2.0),
+    "project-07": (0.0, 14.0, 2.0),
+    "project-17": (0.0, 14.0, 2.0),
+    "project-09": (11.0, 21.0, 1.0),
+    "project-11": (6.0, 16.0, 1.0),
+    "project-12": (10.0, 60.0, 2.5),
+    "project-13": (8.0, 20.0, 1.0),
+    "project-20": (14.0, 20.0, 1.0),
+    "project-24": (4.0, 11.0, 1.0),
+}
+
+# hand-picked poster timestamps for clips the scorer gets wrong
+OVERRIDES = {"project-02": 14.0, "project-25": 10.0}
+
+# poster frame for projects with an explicit window, when start + 1.5 is wrong
+POSTER_TIMES = {"project-05": 6.0, "project-09": 11.5, "project-27": 5.0}
 
 
 def run(cmd):
@@ -82,14 +107,20 @@ def make_poster(src, t, dest):
     return dest.exists()
 
 
-def make_loop(src, t, dur, dest):
-    start = max(0.0, min(t - 1.0, max(0.0, dur - LOOP_SECONDS)))
-    length = min(LOOP_SECONDS, max(2.0, dur - start))
+def make_loop(src, start, end, speed, dest):
+    length = max(1.0, end - start)
+    filters = ["scale='min(1280,iw)':-2:flags=lanczos"]
+    if speed != 1.0:
+        filters.append(f"setpts=PTS/{speed}")
+    filters.append("fps=25")
+    # longer loops get a lower bitrate so a single tile stays under ~1.2 MB
+    out_seconds = length / speed
+    bitrate = "480k" if out_seconds > 12 else "520k"
     run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start}", "-t", f"{length}",
          "-i", str(src), "-an",
-         "-vf", "scale='min(1280,iw)':-2:flags=lanczos,fps=25",
+         "-vf", ",".join(filters),
          "-c:v", "libx264", "-profile:v", "main", "-pix_fmt", "yuv420p",
-         "-b:v", "520k", "-maxrate", "680k", "-bufsize", "1200k",
+         "-b:v", bitrate, "-maxrate", "680k", "-bufsize", "1200k",
          "-preset", "slow", "-movflags", "+faststart", str(dest)])
     return dest.exists() and dest.stat().st_size > 0
 
@@ -110,14 +141,24 @@ def main():
         if dur <= 0:
             print(f"skip {slug}: no duration", flush=True)
             continue
-        t, s = pick_frame(src, dur)
-        if slug in OVERRIDES:
-            t, s = OVERRIDES[slug], 0.0
+        window = LOOP_WINDOWS.get(slug)
+        if window:
+            start, end, speed = window
+            end = min(end, max(start + 1.0, dur - 0.05))
+            t = POSTER_TIMES.get(slug, start + 1.5)
+            s = 0.0
+        else:
+            t, s = pick_frame(src, dur)
+            if slug in OVERRIDES:
+                t, s = OVERRIDES[slug], 0.0
+            start = max(0.0, min(t - 1.0, max(0.0, dur - LOOP_SECONDS)))
+            end = min(dur, start + LOOP_SECONDS)
+            speed = 1.0
         ok_p = make_poster(src, t, poster)
-        ok_l = make_loop(src, t, dur, loop)
+        ok_l = make_loop(src, start, end, speed, loop)
         size_kb = round(loop.stat().st_size / 1024) if loop.exists() else 0
-        print(f"{slug}: {dur:6.1f}s frame@{t:5.1f} score={s:4.2f} "
-              f"poster={'ok' if ok_p else 'FAIL'} loop={size_kb}KB", flush=True)
+        print(f"{slug}: {dur:6.1f}s loop={start:5.1f}-{end:5.1f}@{speed}x "
+              f"frame@{t:5.1f} poster={'ok' if ok_p else 'FAIL'} loop={size_kb}KB", flush=True)
         report.append({
             "slug": slug,
             "duration": round(dur, 2),
